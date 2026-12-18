@@ -1,7 +1,6 @@
 /**
- * Dados de fallback fiéis à aba Dashboard_Efetivo_vs_QO
- * (Planilha Dashboard_Controle_Efetivo_QO_2CRBM-v2 — BG nº 36/2026)
- * Utilizados automaticamente caso o CSV do Google Sheets não carregue.
+ * Dados de fallback fiéis às abas da planilha Dashboard_Controle_Efetivo_QO_2CRBM-v2
+ * (BG nº 36/2026) — utilizados automaticamente caso alguma aba não carregue via CSV.
  */
 
 const FALLBACK_DASHBOARD_DATA = {
@@ -44,6 +43,7 @@ const FALLBACK_DASHBOARD_DATA = {
     rows: [
       {
         batalhao: "Sede 2º CRBM",
+        unitKey: "Sede 2º CRBM",
         cedidosOutrasObms: 0,
         cedidosExternos: 0,
         totalCedidos: 0,
@@ -57,6 +57,7 @@ const FALLBACK_DASHBOARD_DATA = {
       },
       {
         batalhao: "2º BBM (São Leopoldo)",
+        unitKey: "2º BBM",
         cedidosOutrasObms: 0,
         cedidosExternos: 0,
         totalCedidos: 0,
@@ -70,6 +71,7 @@ const FALLBACK_DASHBOARD_DATA = {
       },
       {
         batalhao: "5º BBM (Caxias do Sul)",
+        unitKey: "5º BBM",
         cedidosOutrasObms: 0,
         cedidosExternos: 0,
         totalCedidos: 0,
@@ -83,6 +85,7 @@ const FALLBACK_DASHBOARD_DATA = {
       },
       {
         batalhao: "7º BBM (Passo Fundo)",
+        unitKey: "7º BBM",
         cedidosOutrasObms: 2,
         cedidosExternos: 0,
         totalCedidos: 2,
@@ -96,6 +99,7 @@ const FALLBACK_DASHBOARD_DATA = {
       },
       {
         batalhao: "TOTAL REGIONAL DE MILITARES CEDIDOS",
+        unitKey: "Todos",
         cedidosOutrasObms: 2,
         cedidosExternos: 0,
         totalCedidos: 2,
@@ -424,6 +428,7 @@ const FALLBACK_DASHBOARD_DATA = {
   resumoConsolidado: [
     {
       batalhao: "Sede 2º CRBM",
+      unitKey: "Sede 2º CRBM",
       qoPrevisto: 18,
       efetivoPronto: 14,
       forcaTotal: 15,
@@ -431,6 +436,7 @@ const FALLBACK_DASHBOARD_DATA = {
     },
     {
       batalhao: "2º BBM (São Leopoldo)",
+      unitKey: "2º BBM",
       qoPrevisto: 313,
       efetivoPronto: 199,
       forcaTotal: 226,
@@ -438,6 +444,7 @@ const FALLBACK_DASHBOARD_DATA = {
     },
     {
       batalhao: "5º BBM (Caxias do Sul)",
+      unitKey: "5º BBM",
       qoPrevisto: 366,
       efetivoPronto: 238,
       forcaTotal: 283,
@@ -445,6 +452,7 @@ const FALLBACK_DASHBOARD_DATA = {
     },
     {
       batalhao: "7º BBM (Passo Fundo)",
+      unitKey: "7º BBM",
       qoPrevisto: 278,
       efetivoPronto: 164,
       forcaTotal: 203,
@@ -453,17 +461,113 @@ const FALLBACK_DASHBOARD_DATA = {
   ],
   suplementarPorUnidade: {
     rows: [
-      { batalhao: "Sede 2º CRBM", pme: 1, temporario: 0, cab: 0, total: 1 },
-      { batalhao: "2º BBM (São Leopoldo)", pme: 7, temporario: 20, cab: 0, total: 27 },
-      { batalhao: "5º BBM (Caxias do Sul)", pme: 6, temporario: 39, cab: 0, total: 45 },
-      { batalhao: "7º BBM (Passo Fundo)", pme: 0, temporario: 39, cab: 0, total: 39 },
+      { batalhao: "Sede 2º CRBM", unitKey: "Sede 2º CRBM", pme: 1, temporario: 0, cab: 0, total: 1 },
+      { batalhao: "2º BBM (São Leopoldo)", unitKey: "2º BBM", pme: 7, temporario: 20, cab: 0, total: 27 },
+      { batalhao: "5º BBM (Caxias do Sul)", unitKey: "5º BBM", pme: 6, temporario: 39, cab: 0, total: 45 },
+      { batalhao: "7º BBM (Passo Fundo)", unitKey: "7º BBM", pme: 0, temporario: 39, cab: 0, total: 39 },
     ],
     total: {
       batalhao: "TOTAL REGIONAL SUPLEMENTAR",
+      unitKey: "Todos",
       pme: 14,
       temporario: 98,
       cab: 0,
       total: 112,
     },
   },
+};
+
+const FALLBACK_EXTRA_TABS = {
+  baseEfetivo: [],
+  qoOficial: {
+    title:
+      "QUADRO ORGANIZACIONAL (QO) FIXADO (BG Nº 36/2026) vs. EFETIVO REAL EM ATIVIDADE - 2º CRBM",
+    rows: [
+      {
+        unidade: "TOTAL 2º CRBM (Sede Regional)",
+        group: "Sede 2º CRBM",
+        rowType: "subtotal",
+        celQo: 1, celReal: 1, tcelQo: 0, tcelReal: 0, majQo: 1, majReal: 1,
+        capQo: 0, capReal: 0, tenQo: 1, tenReal: 0, sgt1Qo: 5, sgt1Real: 2,
+        sgt2Qo: 4, sgt2Real: 2, sdQo: 6, sdReal: 8,
+        pme: 1, sdTemp: 0, cab: 0,
+        totalQo: 18, totalReal: 14, totalSupl: 1, forcaTotal: 15,
+        obs: "Fallback consolidado (conecte gid=3 para todas as subunidades)",
+      },
+      {
+        unidade: "SUBTOTAL 2º BBM (São Leopoldo)",
+        group: "2º BBM",
+        rowType: "subtotal",
+        celQo: 0, celReal: 0, tcelQo: 1, tcelReal: 1, majQo: 1, majReal: 1,
+        capQo: 0, capReal: 0, tenQo: 0, tenReal: 0, sgt1Qo: 0, sgt1Real: 0,
+        sgt2Qo: 0, sgt2Real: 0, sdQo: 0, sdReal: 0,
+        pme: 7, sdTemp: 20, cab: 0,
+        totalQo: 313, totalReal: 199, totalSupl: 27, forcaTotal: 226,
+        obs: "Fallback consolidado",
+      },
+      {
+        unidade: "SUBTOTAL 5º BBM (Caxias do Sul)",
+        group: "5º BBM",
+        rowType: "subtotal",
+        celQo: 0, celReal: 0, tcelQo: 0, tcelReal: 0, majQo: 0, majReal: 0,
+        capQo: 0, capReal: 0, tenQo: 0, tenReal: 0, sgt1Qo: 0, sgt1Real: 0,
+        sgt2Qo: 0, sgt2Real: 0, sdQo: 0, sdReal: 0,
+        pme: 6, sdTemp: 39, cab: 0,
+        totalQo: 366, totalReal: 239, totalSupl: 45, forcaTotal: 283,
+        obs: "Fallback consolidado",
+      },
+      {
+        unidade: "SUBTOTAL 7º BBM (Passo Fundo)",
+        group: "7º BBM",
+        rowType: "subtotal",
+        celQo: 0, celReal: 0, tcelQo: 0, tcelReal: 0, majQo: 0, majReal: 0,
+        capQo: 0, capReal: 0, tenQo: 0, tenReal: 0, sgt1Qo: 0, sgt1Real: 0,
+        sgt2Qo: 0, sgt2Real: 0, sdQo: 0, sdReal: 0,
+        pme: 0, sdTemp: 39, cab: 0,
+        totalQo: 278, totalReal: 167, totalSupl: 39, forcaTotal: 203,
+        obs: "Fallback consolidado",
+      },
+    ],
+  },
+  listasApoio: {
+    headers: ["BBM", "Postos", "Situacao", "Prazo", "Funcao", "COV"],
+    columns: {
+      BBM: ["Sede 2º CRBM", "2º BBM", "5º BBM", "7º BBM"],
+      Postos: [
+        "Coronel QOEM",
+        "Tenente - Coronel QOEM",
+        "Major QOEM",
+        "Capitão QOEM",
+        "1º Tenente QTBM",
+        "1º Sargento BM",
+        "2º Sargento BM",
+        "Soldado BM - Classe Especial",
+        "Soldado BM - 1ª Classe",
+        "Soldado Temporário",
+        "1º Tenente PME",
+      ],
+      Situacao: [
+        "1º Pronto para o Serviço (na Fração)",
+        "2 - Cedido a outra OBM do CBMRS",
+        "3 - Cedido a Órgão Externo (Prefeitura, SSP, Defesa Civil)",
+        "4 - Afastado (LTS, Tratamento de Saúde)",
+        "5 - Afastado (Licença Especial/ Gestante/ Capacitação)",
+        "6 - Adido/ Aguardando a Reserva",
+        "7 - Outros (especificar na coluna ao lado)",
+      ],
+      Prazo: ["Determinado", "Indeterminado", "Não se aplica"],
+      Funcao: [
+        "Comandante do CRBM",
+        "Chefe de Divisão do CRBM",
+        "Comandante de BBM",
+        "Comandante de Cia",
+        "Comandante de Pelotão",
+        "Operacional Combatente",
+        "Operacional COV",
+        "Administrativo",
+      ],
+      COV: ["SIM", "NÃO", "NÃO SE APLICA"],
+    },
+  },
+  responsaveis: [],
 };

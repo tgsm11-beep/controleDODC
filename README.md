@@ -1,24 +1,28 @@
-# Controle DODC — 2º CRBM (`Dashboard_Efetivo_vs_QO`)
+# Controle DODC — 2º CRBM
 
-Painel gerencial responsivo do **2º Comando Regional de Bombeiro Militar (2º CRBM)**, espelhando visualmente a aba **`Dashboard_Efetivo_vs_QO`** (`gid=2`) da planilha `Dashboard_Controle_Efetivo_QO_2CRBM-v2` no Google Sheets, com fallback automático em `fallback-data.js`.
+Painel gerencial responsivo do **2º Comando Regional de Bombeiro Militar (2º CRBM)** conectado em tempo real às múltiplas abas da planilha `Dashboard_Controle_Efetivo_QO_2CRBM-v2` no Google Sheets, com drill-down interativo nominal (prévia no hover e lista completa ao clicar nos números).
 
-## Estrutura do Projeto
+## Abas Integradas (`config.js`)
 
-- `index.html` — Layout institucional espelhando a aba `Dashboard_Efetivo_vs_QO` (Banner, 5 KPIs, Quadro de Militares Cedidos, Comparativo Detalhado por Fração, Resumos Consolidados e Diagnóstico Regional)
-- `styles.css` — Paleta de cores exata da planilha, alinhamento tabular (`tabular-nums`) e rolagem horizontal limpa em telas móveis
-- `config.js` — Configuração da URL CSV da planilha (`gid=2`)
-- `fallback-data.js` — Dados consolidados de referência utilizados caso o CSV do Google Sheets não carregue
-- `app.js` — Leitura automática do CSV via PapaParse, mapeamento das seções e renderização dinâmica
-- `vercel.json` — Roteamento limpo e cabeçalhos de cache para publicação na Vercel
+| Seção no Painel | Aba na Planilha | `gid` | Finalidade |
+| --- | --- | --- | --- |
+| **Dashboard** | `Dashboard_Efetivo_vs_QO` | `2` | Espelho consolidado (KPIs, Cedidos, Comparativo por Fração e Gráfico) |
+| **Base Efetivo** | `Base_Controle_Efetivo` | `0` | Base nominal completa usada para consulta e drill-down dos números |
+| **QO Oficial** | `QO_BG36_Oficial` | `3` | Quadro Organizacional oficial por posto/graduação (BG nº 36/2026) |
+| **Controle / Apoio** | `Listas_Apoio` e `Responsável_Preenchimento` | `4` e `1` | Tabelas de padronização e contatos dos responsáveis pelo preenchimento |
 
-## Como trocar a aba da planilha no `config.js`
+## Como trocar `gid` ou URL publicada no `config.js`
 
-Edite `SHEET_GID` ou `SHEET_CSV_URL` no arquivo `config.js`:
+Em `config.js`, edite o objeto `SHEET_TABS` alterando o `gid` ou substituindo `csvUrl` por um link gerado em **Arquivo → Compartilhar → Publicar na web** (formato CSV / `output=csv`):
 
 ```js
-const SHEET_ID = "1Bk7FALtXCGpwuPrMP1OVydbs8m92f_XwFR8NduhmSEg";
-const SHEET_GID = "2";
-const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+baseEfetivo: {
+  key: "baseEfetivo",
+  name: "Base_Controle_Efetivo",
+  label: "Base Efetivo",
+  gid: "0",
+  csvUrl: "https://docs.google.com/spreadsheets/d/e/SEU_LINK_PUBLICADO/pub?gid=0&single=true&output=csv",
+},
 ```
 
-Caso utilize **Arquivo → Compartilhar → Publicar na web** (CSV), substitua `SHEET_CSV_URL` pela URL gerada contendo `output=csv`.
+Todas as abas são carregadas em paralelo (`Promise.allSettled`) com cache-buster; caso alguma aba falhe, `fallback-data.js` entra automaticamente em ação sem interromper o painel.
