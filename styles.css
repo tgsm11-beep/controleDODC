@@ -1,0 +1,468 @@
+/* ==========================================================================
+   Controle DODC - 2º CRBM
+   Estilos fiéis à aba Dashboard_Efetivo_vs_QO da planilha 2º CRBM
+   ========================================================================== */
+
+:root {
+  /* Paleta institucional exata da planilha */
+  --navy-deep: #0f274c;
+  --navy-mid: #163663;
+  --navy-header: #1b3d6e;
+
+  /* 5 Cards KPI */
+  --kpi-qo-bg: #132d54;
+  --kpi-qo-text: #ffffff;
+
+  --kpi-pronto-bg: #e8eff8;
+  --kpi-pronto-text: #163663;
+
+  --kpi-claro-bg: #f8d8dc;
+  --kpi-claro-text: #9b1c1c;
+
+  --kpi-cedidos-bg: #fff2cc;
+  --kpi-cedidos-text: #7c5300;
+
+  --kpi-suplementar-bg: #dff0fb;
+  --kpi-suplementar-text: #0b5394;
+
+  /* Destaques de tabela */
+  --cedidos-highlight: #fff2cc;
+  --cedidos-header-bg: #dce6f2;
+  --subtotal-bg: #e2ecf7;
+  --row-alt-bg: #f8fafc;
+  --border-grid: #cbd5e1;
+  --border-grid-soft: #d9e1ec;
+
+  /* Superfícies gerais */
+  --page-bg: #eef2f7;
+  --sheet-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  background-color: var(--page-bg);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Barra superior utilitária discreta */
+.toolbar-strip {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dbe2ec;
+}
+
+/* Folha principal estilo planilha */
+.dashboard-sheet {
+  background-color: var(--sheet-bg);
+  border: 1px solid #d5dde8;
+  box-shadow: 0 6px 24px -10px rgba(15, 39, 76, 0.14);
+}
+
+/* 1. Banner Institucional (topo) */
+.institutional-banner {
+  background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 0.95rem 1rem;
+  border-bottom: 3px solid #0a1b36;
+}
+
+.banner-line-1 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+}
+
+.banner-line-2 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  line-height: 1.35;
+  color: #f1f5f9;
+  margin-top: 0.12rem;
+}
+
+.banner-line-3 {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: #dbe7f6;
+  margin-top: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .banner-line-1 {
+    font-size: 1rem;
+  }
+  .banner-line-2 {
+    font-size: 0.94rem;
+  }
+  .banner-line-3 {
+    font-size: 0.8rem;
+  }
+}
+
+/* 2. Grid dos 5 Cards KPI */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--border-grid);
+}
+
+@media (min-width: 640px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-card-qo {
+    grid-column: span 2 / span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kpi-strip {
+    grid-template-columns: 1.35fr 1fr 1fr 1.15fr 1fr;
+  }
+  .kpi-card-qo {
+    grid-column: span 1 / span 1;
+  }
+}
+
+.kpi-card {
+  padding: 0.85rem 0.9rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 92px;
+  border-bottom: 1px solid rgba(15, 39, 76, 0.08);
+}
+
+@media (min-width: 1024px) {
+  .kpi-card {
+    border-bottom: 0;
+    border-right: 1px solid rgba(15, 39, 76, 0.08);
+  }
+  .kpi-card:last-child {
+    border-right: 0;
+  }
+}
+
+.kpi-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0.25rem 0 0.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: 0.92;
+}
+
+/* Cores exatas dos 5 KPIs */
+.kpi-card-qo {
+  background-color: var(--kpi-qo-bg);
+  color: var(--kpi-qo-text);
+}
+
+.kpi-card-pronto {
+  background-color: var(--kpi-pronto-bg);
+  color: var(--kpi-pronto-text);
+}
+
+.kpi-card-claro {
+  background-color: var(--kpi-claro-bg);
+  color: var(--kpi-claro-text);
+}
+
+.kpi-card-cedidos {
+  background-color: var(--kpi-cedidos-bg);
+  color: var(--kpi-cedidos-text);
+}
+
+.kpi-card-suplementar {
+  background-color: var(--kpi-suplementar-bg);
+  color: var(--kpi-suplementar-text);
+}
+
+/* Faixas de título das seções (azul-marinho escuro) */
+.section-band {
+  background-color: var(--navy-mid);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.75rem;
+  line-height: 1.35;
+}
+
+@media (min-width: 768px) {
+  .section-band {
+    font-size: 0.78rem;
+  }
+}
+
+/* Contêiner com rolagem horizontal limpa para tabelas no celular */
+.table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+  border: 1px solid var(--border-grid);
+  border-top: 0;
+  background-color: #ffffff;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 9999px;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar-track {
+  background-color: #f1f5f9;
+}
+
+/* Tabelas estilo planilha institucional */
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  line-height: 1.32;
+}
+
+.sheet-table th,
+.sheet-table td {
+  border: 1px solid var(--border-grid-soft);
+  padding: 0.42rem 0.55rem;
+  vertical-align: middle;
+}
+
+/* Alinhamento estrito: textos à esquerda, números à direita com tabular-nums */
+.sheet-table .col-text {
+  text-align: left;
+}
+
+.sheet-table .col-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Tabela 1: Quadro de Militares Cedidos */
+.table-cedidos {
+  min-width: 960px;
+}
+
+.table-cedidos thead th {
+  background-color: var(--cedidos-header-bg);
+  color: var(--navy-deep);
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.72rem;
+  border-color: #bfcde0;
+}
+
+.table-cedidos tbody tr {
+  background-color: #ffffff;
+}
+
+.table-cedidos tbody tr:nth-child(even):not(.row-cedidos-total) {
+  background-color: #fbfcfe;
+}
+
+.table-cedidos tbody tr:hover:not(.row-cedidos-total) {
+  background-color: #f1f5f9;
+}
+
+.table-cedidos td.cell-cedidos-highlight {
+  background-color: var(--cedidos-highlight);
+  color: #4f3400;
+  font-weight: 700;
+}
+
+.table-cedidos tr.row-cedidos-total td {
+  background-color: var(--cedidos-highlight);
+  color: #3f2a00;
+  font-weight: 800;
+  border-top: 2px solid #d4b04c;
+  border-bottom: 2px solid #d4b04c;
+}
+
+/* Tabela 2: Comparativo Detalhado por Fração */
+.table-comparativo {
+  min-width: 1120px;
+}
+
+.table-comparativo thead th {
+  background-color: var(--navy-header);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.72rem;
+  border-color: #2b4f82;
+}
+
+.table-comparativo thead th.col-text {
+  text-align: left;
+}
+
+.table-comparativo tbody tr.row-item {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+.table-comparativo tbody tr.row-item:nth-child(even) {
+  background-color: var(--row-alt-bg);
+}
+
+.table-comparativo tbody tr.row-item:hover {
+  background-color: #eff6ff;
+}
+
+.table-comparativo tbody tr.row-subtotal td {
+  background-color: var(--subtotal-bg);
+  color: var(--navy-deep);
+  font-weight: 800;
+  border-top: 1px solid #b8cbe3;
+  border-bottom: 1px solid #b8cbe3;
+}
+
+.table-comparativo tbody tr.row-total td {
+  background-color: var(--navy-mid);
+  color: #ffffff;
+  font-weight: 800;
+  border-color: #284b7d;
+}
+
+/* Tabelas inferiores (Resumo Consolidado + Detalhamento Suplementar) */
+.table-compact {
+  min-width: 440px;
+}
+
+.table-compact thead th {
+  background-color: var(--navy-header);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.72rem;
+  border-color: #2b4f82;
+}
+
+.table-compact thead th.col-text {
+  text-align: left;
+}
+
+.table-compact tbody tr:nth-child(even):not(.row-total) {
+  background-color: var(--row-alt-bg);
+}
+
+.table-compact tbody tr.row-total td {
+  background-color: var(--navy-mid);
+  color: #ffffff;
+  font-weight: 800;
+  border-color: #284b7d;
+}
+
+/* Pílulas de filtro da seção Comparativo */
+.filter-pill {
+  transition: all 0.14s ease;
+}
+
+.filter-pill[aria-pressed="true"] {
+  background-color: var(--navy-mid);
+  color: #ffffff;
+  border-color: var(--navy-mid);
+}
+
+/* Animação do ícone de sincronização */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.is-spinning {
+  animation: spinSlow 0.85s linear infinite;
+}
+
+/* Dica de rolagem horizontal apenas no mobile */
+.mobile-scroll-hint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  color: #64748b;
+  padding: 0.3rem 0.5rem;
+  background-color: #f8fafc;
+  border-left: 1px solid var(--border-grid);
+  border-right: 1px solid var(--border-grid);
+}
+
+@media (min-width: 1180px) {
+  .mobile-scroll-hint {
+    display: none;
+  }
+}
+
+/* Impressão fiel */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+  .dashboard-sheet {
+    border: 0;
+    box-shadow: none;
+  }
+  .institutional-banner,
+  .kpi-card,
+  .section-band,
+  .sheet-table th,
+  .sheet-table td {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
