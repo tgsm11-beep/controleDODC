@@ -46,26 +46,11 @@
           <span id="sync-status-text">Sincronizando abas com a planilha...</span>
         </span>
         <span id="tabs-sync-detail" class="hidden md:inline text-slate-500 text-[11px]">
-          4 abas integradas
+          3 abas integradas
         </span>
       </div>
 
       <div class="flex items-center gap-2">
-        <a
-          id="top-sheet-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-medium transition"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          <span>Planilha</span>
-        </a>
-
         <button
           type="button"
           id="btn-print"
@@ -134,7 +119,7 @@
           class="main-tab-btn"
         >
           <span>Base Efetivo</span>
-          <span id="badge-base-count" class="tab-badge">—</span>
+          <span id="badge-base-count" class="tab-badge hidden">0</span>
         </button>
         <button
           type="button"
@@ -145,16 +130,6 @@
           class="main-tab-btn"
         >
           <span>QO Oficial</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="nav-tab-apoio"
-          data-view="apoio"
-          aria-selected="false"
-          class="main-tab-btn"
-        >
-          <span>Controle / Apoio</span>
         </button>
       </div>
 
@@ -571,32 +546,6 @@
           </table>
         </div>
       </div>
-
-      <!-- ====================================================================
-           ABA 4: CONTROLE / APOIO (Listas_Apoio + Responsável_Preenchimento)
-           ==================================================================== -->
-      <div id="view-apoio" class="hidden p-3 sm:p-4 space-y-5">
-        <!-- Responsáveis pelo Preenchimento -->
-        <section aria-labelledby="titulo-responsaveis">
-          <h2 id="titulo-responsaveis" class="section-band">
-            RESPONSÁVEIS PELO PREENCHIMENTO E CONTATOS (Responsável_Preenchimento)
-          </h2>
-          <div class="table-scroll-wrapper">
-            <table class="sheet-table table-base">
-              <thead id="thead-responsaveis"></thead>
-              <tbody id="tbody-responsaveis"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Listas de Apoio Padronizadas -->
-        <section aria-labelledby="titulo-listas-apoio">
-          <h2 id="titulo-listas-apoio" class="section-band">
-            TABELAS DE APOIO E VALIDAÇÃO DE DADOS (Listas_Apoio)
-          </h2>
-          <div id="listas-apoio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-3"></div>
-        </section>
-      </div>
     </div>
   </main>
 
@@ -705,35 +654,14 @@
        RODAPÉ
        ====================================================================== -->
   <footer class="mt-auto bg-white border-t border-slate-200 text-xs text-slate-500">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span class="font-bold text-[#0f274c]">Controle DODC — 2º CRBM</span>
+        <span class="font-bold text-[#0f274c]">Controle DODC - 2º CRBM</span>
         <span class="hidden sm:inline text-slate-300">•</span>
         <span>
           Última sincronização:
           <strong id="last-sync" class="text-slate-700 font-semibold">Aguardando...</strong>
         </span>
-      </div>
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <a
-          id="footer-panel-link"
-          href="https://controle-dodc.vercel.app"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-[#163663] hover:underline font-medium"
-        >
-          controle-dodc.vercel.app
-        </a>
-        <span class="text-slate-300">•</span>
-        <a
-          id="footer-sheet-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-slate-600 hover:text-[#0f274c] underline underline-offset-2"
-        >
-          Planilha Google Sheets
-        </a>
       </div>
     </div>
   </footer>

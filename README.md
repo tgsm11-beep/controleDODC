@@ -9,7 +9,6 @@ Painel gerencial responsivo do **2º Comando Regional de Bombeiro Militar (2º C
 | **Dashboard** | `Dashboard_Efetivo_vs_QO` | `2` | Espelho consolidado (KPIs, Cedidos, Comparativo por Fração e Gráfico) |
 | **Base Efetivo** | `Base_Controle_Efetivo` | `0` | Base nominal completa usada para consulta e drill-down dos números |
 | **QO Oficial** | `QO_BG36_Oficial` | `3` | Quadro Organizacional oficial por posto/graduação (BG nº 36/2026) |
-| **Controle / Apoio** | `Listas_Apoio` e `Responsável_Preenchimento` | `4` e `1` | Tabelas de padronização e contatos dos responsáveis pelo preenchimento |
 
 ## Como trocar `gid` ou URL publicada no `config.js`
 

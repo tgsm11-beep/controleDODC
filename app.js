@@ -1,7 +1,7 @@
 /**
  * Controle DODC - 2º CRBM
  * Integração multi-abas em paralelo (Promise.allSettled) com Google Sheets,
- * navegação entre Dashboard / Base Efetivo / QO Oficial / Controle & Apoio,
+ * navegação entre Dashboard / Base Efetivo / QO Oficial,
  * filtro global persistente de CRBM/BBM e drill-down nominal interativo (hover + clique).
  */
 
@@ -12,7 +12,7 @@
   // ESTADO GLOBAL DA APLICAÇÃO
   // =========================================================================
   const state = {
-    activeView: "dashboard", // "dashboard" | "base" | "qo" | "apoio"
+    activeView: "dashboard", // "dashboard" | "base" | "qo"
     selectedUnit: "Todos", // "Todos" | "Sede 2º CRBM" | "2º BBM" | "5º BBM" | "7º BBM"
     searchFracao: "",
     baseSearch: "",
@@ -23,15 +23,11 @@
     dashboard: cloneJson(FALLBACK_DASHBOARD_DATA),
     baseEfetivo: cloneJson(FALLBACK_EXTRA_TABS.baseEfetivo),
     qoOficial: cloneJson(FALLBACK_EXTRA_TABS.qoOficial),
-    listasApoio: cloneJson(FALLBACK_EXTRA_TABS.listasApoio),
-    responsaveis: { headers: [], rows: cloneJson(FALLBACK_EXTRA_TABS.responsaveis) },
 
     tabStatus: {
       dashboard: "loading", // "loading" | "live" | "fallback"
       baseEfetivo: "loading",
       qoOficial: "loading",
-      listasApoio: "loading",
-      responsaveis: "loading",
     },
     lastSync: null,
     isLoading: false,
@@ -59,9 +55,6 @@
     syncStatusDot: document.getElementById("sync-status-dot"),
     syncStatusText: document.getElementById("sync-status-text"),
     tabsSyncDetail: document.getElementById("tabs-sync-detail"),
-    topSheetLink: document.getElementById("top-sheet-link"),
-    footerSheetLink: document.getElementById("footer-sheet-link"),
-    footerPanelLink: document.getElementById("footer-panel-link"),
     btnRefresh: document.getElementById("btn-refresh"),
     btnPrint: document.getElementById("btn-print"),
     refreshIcon: document.getElementById("refresh-icon"),
@@ -79,7 +72,6 @@
     viewDashboard: document.getElementById("view-dashboard"),
     viewBase: document.getElementById("view-base"),
     viewQo: document.getElementById("view-qo"),
-    viewApoio: document.getElementById("view-apoio"),
 
     bannerLine1: document.getElementById("banner-line-1"),
     bannerLine2: document.getElementById("banner-line-2"),
@@ -117,10 +109,6 @@
     tituloQoOficial: document.getElementById("titulo-qo-oficial"),
     qoSearch: document.getElementById("qo-search"),
     tbodyQoOficial: document.getElementById("tbody-qo-oficial"),
-
-    theadResponsaveis: document.getElementById("thead-responsaveis"),
-    tbodyResponsaveis: document.getElementById("tbody-responsaveis"),
-    listasApoioGrid: document.getElementById("listas-apoio-grid"),
 
     metricTooltip: document.getElementById("metric-tooltip"),
     drilldownDrawer: document.getElementById("drilldown-drawer"),
@@ -818,57 +806,8 @@
     return { title: titleText, rows: parsedRows };
   }
 
-  // --- 4. Listas_Apoio (gid=4) ---
-  function parseListasApoioCsv(csvText) {
-    const rows = parseRawMatrix(csvText);
-    const headerIdx = findRowIndex(rows, (r) => r.some((c) => cleanCell(c) !== ""));
-    if (headerIdx === -1) throw new Error("Listas_Apoio vazia.");
-
-    const headers = rows[headerIdx].map(cleanCell).filter(Boolean);
-    const columns = {};
-    headers.forEach((h) => {
-      columns[h] = [];
-    });
-
-    for (let i = headerIdx + 1; i < rows.length; i++) {
-      const r = rows[i];
-      headers.forEach((h, idx) => {
-        const val = cleanCell(r[idx]);
-        if (val && !columns[h].includes(val)) {
-          columns[h].push(val);
-        }
-      });
-    }
-
-    return { headers, columns };
-  }
-
-  // --- 5. Responsável_Preenchimento (gid=1) ---
-  function parseResponsaveisCsv(csvText) {
-    const rows = parseRawMatrix(csvText);
-    const headerIdx = findRowIndex(rows, (r) => {
-      const joined = rowJoinedNorm(r);
-      return joined.includes("batalhao") && (joined.includes("responsavel") || joined.includes("telefone"));
-    });
-    if (headerIdx === -1) return { headers: [], rows: [] };
-
-    const headers = rows[headerIdx].map(cleanCell).filter(Boolean);
-    const outRows = [];
-    for (let i = headerIdx + 1; i < rows.length; i++) {
-      const r = rows[i];
-      const vals = headers.map((_, idx) => cleanCell(r[idx]));
-      if (vals.some(Boolean)) {
-        outRows.push({
-          unitKey: canonicalUnitKey(vals[0]) || vals[0],
-          values: vals,
-        });
-      }
-    }
-    return { headers, rows: outRows };
-  }
-
   // =========================================================================
-  // CARREGAMENTO EM PARALELO DE TODAS AS ABAS (Promise.allSettled)
+  // CARREGAMENTO EM PARALELO DAS 3 ABAS GERENCIAIS (Promise.allSettled)
   // =========================================================================
   async function loadAllTabs() {
     if (state.isLoading) return;
@@ -879,8 +818,6 @@
       { key: "dashboard", cfg: tabs.dashboard, parser: parseDashboardCsv },
       { key: "baseEfetivo", cfg: tabs.baseEfetivo, parser: parseBaseEfetivoCsv },
       { key: "qoOficial", cfg: tabs.qoOficial, parser: parseQoOficialCsv },
-      { key: "listasApoio", cfg: tabs.listasApoio, parser: parseListasApoioCsv },
-      { key: "responsaveis", cfg: tabs.responsaveis, parser: parseResponsaveisCsv },
     ];
 
     const settled = await Promise.allSettled(
@@ -907,10 +844,6 @@
           state.baseEfetivo = cloneJson(FALLBACK_EXTRA_TABS.baseEfetivo);
         } else if (job.key === "qoOficial") {
           state.qoOficial = cloneJson(FALLBACK_EXTRA_TABS.qoOficial);
-        } else if (job.key === "listasApoio") {
-          state.listasApoio = cloneJson(FALLBACK_EXTRA_TABS.listasApoio);
-        } else if (job.key === "responsaveis") {
-          state.responsaveis = { headers: [], rows: [] };
         }
       }
     });
@@ -919,7 +852,7 @@
     setLoading(false);
 
     if (failedTabs.length > 0) {
-      el.fallbackNoticeText.textContent = `Aba(s) em modo fallback (${failedTabs.join(", ")}). As demais abas seguem sincronizadas em tempo real com o Google Sheets.`;
+      el.fallbackNoticeText.textContent = `Aba(s) em modo fallback (${failedTabs.join(", ")}). As demais abas seguem sincronizadas em tempo real.`;
       el.fallbackNotice.classList.remove("hidden");
     } else {
       el.fallbackNotice.classList.add("hidden");
@@ -949,16 +882,17 @@
       el.lastSync.textContent = formatDateTimePtBR(state.lastSync);
     }
 
-    const coreKeys = ["dashboard", "baseEfetivo", "qoOficial", "listasApoio"];
+    const coreKeys = ["dashboard", "baseEfetivo", "qoOficial"];
     const liveCount = coreKeys.filter((k) => state.tabStatus[k] === "live").length;
-    el.tabsSyncDetail.textContent = `${liveCount}/${coreKeys.length} abas principais online`;
+    el.tabsSyncDetail.textContent = `${liveCount}/${coreKeys.length} abas online`;
     el.badgeBaseCount.textContent = formatInt(state.baseEfetivo.length);
+    el.badgeBaseCount.classList.toggle("hidden", state.baseEfetivo.length === 0);
 
     if (liveCount === coreKeys.length) {
       el.syncStatusPill.className =
         "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
       el.syncStatusDot.className = "w-2 h-2 rounded-full bg-emerald-600";
-      el.syncStatusText.textContent = "Google Sheets sincronizado (todas as abas)";
+      el.syncStatusText.textContent = "Dados sincronizados em tempo real";
     } else if (liveCount > 0) {
       el.syncStatusPill.className =
         "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold bg-amber-50 text-amber-900 border border-amber-200";
@@ -1399,7 +1333,7 @@
   }
 
   // =========================================================================
-  // RENDERIZAÇÃO GERAL E DAS 4 ABAS
+  // RENDERIZAÇÃO GERAL E DAS 3 ABAS GERENCIAIS
   // =========================================================================
   function renderAll() {
     state.triggerRegistry.clear();
@@ -1415,7 +1349,6 @@
     renderRegionalChart();
     renderBaseEfetivoView();
     renderQoOficialView();
-    renderApoioView();
   }
 
   function renderViewVisibility() {
@@ -1423,24 +1356,10 @@
     el.viewDashboard.classList.toggle("hidden", v !== "dashboard");
     el.viewBase.classList.toggle("hidden", v !== "base");
     el.viewQo.classList.toggle("hidden", v !== "qo");
-    el.viewApoio.classList.toggle("hidden", v !== "apoio");
 
     el.mainViewTabs.querySelectorAll("[data-view]").forEach((btn) => {
       btn.setAttribute("aria-selected", String(btn.getAttribute("data-view") === v));
     });
-
-    // Atualiza link da planilha para a aba ativa
-    const tabKeyMap = {
-      dashboard: "dashboard",
-      base: "baseEfetivo",
-      qo: "qoOficial",
-      apoio: "listasApoio",
-    };
-    const activeTabCfg = APP_CONFIG.tabs[tabKeyMap[v]] || APP_CONFIG.tabs.dashboard;
-    if (activeTabCfg && activeTabCfg.viewUrl) {
-      el.topSheetLink.href = activeTabCfg.viewUrl;
-      el.footerSheetLink.href = activeTabCfg.viewUrl;
-    }
   }
 
   function renderUnitPillsState() {
@@ -1985,84 +1904,6 @@
       .join("");
   }
 
-  // --- ABA 4: CONTROLE / APOIO ---
-  function renderApoioView() {
-    // Responsáveis pelo preenchimento
-    const respHeaders = state.responsaveis.headers || [];
-    const respRows = (state.responsaveis.rows || []).filter(
-      (r) => state.selectedUnit === "Todos" || r.unitKey === state.selectedUnit
-    );
-
-    if (respHeaders.length > 0 && respRows.length > 0) {
-      el.theadResponsaveis.innerHTML = `<tr>${respHeaders
-        .map((h) => `<th scope="col">${escapeHtml(h)}</th>`)
-        .join("")}</tr>`;
-      el.tbodyResponsaveis.innerHTML = respRows
-        .map(
-          (r) =>
-            `<tr>${r.values
-              .map((val) => `<td class="col-text">${escapeHtml(val || "—")}</td>`)
-              .join("")}</tr>`
-        )
-        .join("");
-    } else {
-      el.theadResponsaveis.innerHTML = "";
-      el.tbodyResponsaveis.innerHTML = `
-        <tr>
-          <td class="text-center py-5 text-slate-500">
-            Nenhum responsável cadastrado para o filtro "${escapeHtml(state.selectedUnit)}".
-          </td>
-        </tr>
-      `;
-    }
-
-    // Listas de Apoio
-    const headers = state.listasApoio.headers || [];
-    const columns = state.listasApoio.columns || {};
-    const labelMap = {
-      BBM: "Batalhões / Unidades (BBM)",
-      Fracao: "Frações / Subunidades",
-      Postos: "Postos / Graduações",
-      Situacao: "Situações do Militar",
-      Prazo: "Prazos de Cessão",
-      Funcao: "Funções Exercidas",
-      COV: "Curso de COV",
-    };
-
-    el.listasApoioGrid.innerHTML = headers
-      .map((h) => {
-        let items = columns[h] || [];
-        // Quando há filtro de unidade ativo, destaca/filtra a lista de Frações correspondentes
-        if (h === "Fracao" && state.selectedUnit !== "Todos") {
-          const uNorm = normalizeText(state.selectedUnit);
-          const filteredItems = items.filter((item) => {
-            const iNorm = normalizeText(item);
-            if (state.selectedUnit === "Sede 2º CRBM") return iNorm.includes("2 crbm") || iNorm.includes("2º crbm");
-            return iNorm.includes(uNorm) || canonicalUnitKey(item) === state.selectedUnit;
-          });
-          if (filteredItems.length > 0) items = filteredItems;
-        }
-
-        return `
-          <div class="bg-white border border-[#cbd5e1] rounded-sm overflow-hidden flex flex-col">
-            <div class="bg-[#dce6f2] text-[#0f274c] px-3 py-2 text-xs font-extrabold uppercase flex items-center justify-between">
-              <span>${escapeHtml(labelMap[h] || h)}</span>
-              <span class="px-1.5 py-0.5 rounded bg-white/80 text-[10px] font-bold">${items.length}</span>
-            </div>
-            <ul class="divide-y divide-slate-100 text-xs max-h-64 overflow-y-auto p-1">
-              ${items
-                .map(
-                  (item) =>
-                    `<li class="px-2.5 py-1.5 text-slate-700 hover:bg-slate-50">${escapeHtml(item)}</li>`
-                )
-                .join("")}
-            </ul>
-          </div>
-        `;
-      })
-      .join("");
-  }
-
   // =========================================================================
   // EVENTOS GLOBAIS
   // =========================================================================
@@ -2197,22 +2038,10 @@
     });
   }
 
-  function initLinks() {
-    if (APP_CONFIG.sheetViewUrl) {
-      el.topSheetLink.href = APP_CONFIG.sheetViewUrl;
-      el.footerSheetLink.href = APP_CONFIG.sheetViewUrl;
-    }
-    if (APP_CONFIG.panelReferenceUrl) {
-      el.footerPanelLink.href = APP_CONFIG.panelReferenceUrl;
-      el.footerPanelLink.textContent = APP_CONFIG.panelReferenceUrl.replace(/^https?:\/\//, "");
-    }
-  }
-
   // =========================================================================
   // INICIALIZAÇÃO
   // =========================================================================
   document.addEventListener("DOMContentLoaded", () => {
-    initLinks();
     bindEvents();
     renderAll();
     loadAllTabs();
