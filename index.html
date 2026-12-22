@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Painel Comparativo por Fração: Quadro Organizacional (BG Nº 36/2026) vs. Efetivo Real em Atividade — 2º CRBM / DODC."
+    content="Controle DODC — 2º Comando Regional de Bombeiro Militar (Sede Caxias do Sul). Painel Comparativo QO (BG Nº 36/2026) vs. Efetivo Real em Atividade."
   />
-  <meta name="theme-color" content="#0f274c" />
-  <title>Controle DODC - 2º CRBM | Efetivo vs. QO</title>
+  <meta name="theme-color" content="#0c2142" />
+  <title>Controle DODC — 2º CRBM</title>
 
   <!-- Favicon institucional SVG inline -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f274c'/%3E%3Cpath d='M32 12L16 19v13c0 10.6 6.8 20.5 16 24 9.2-3.5 16-13.4 16-24V19L32 12z' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 32l5 5 10-11' fill='none' stroke='%23ffd966' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2142'/%3E%3Cpath d='M32 10L14 18v14c0 11.4 7.4 21.8 18 25.5 10.6-3.7 18-14.1 18-25.5V18L32 10z' fill='%239b1c1c' stroke='%23f5c84c' stroke-width='3'/%3E%3Cpath d='M32 20l2.8 6.4 6.9.6-5.2 4.5 1.6 6.8L32 34.7l-6.1 3.6 1.6-6.8-5.2-4.5 6.9-.6z' fill='%23ffffff'/%3E%3C/svg%3E"
   />
 
   <!-- Tipografia Inter -->
@@ -28,77 +28,103 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Estilos institucionais e interativos -->
+  <!-- Estilos do layout híbrido -->
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <!-- ======================================================================
-       BARRA SUPERIOR UTILITÁRIA (SINCRONIZAÇÃO MULTI-ABAS E AÇÕES)
+       1. CABEÇALHO INSTITUCIONAL COMPACTO (AZUL-MARINHO + BRASÃO CBMRS)
        ====================================================================== -->
-  <div class="toolbar-strip no-print">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex flex-wrap items-center gap-2">
-        <span
-          id="sync-status-pill"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-700 border border-slate-200"
-        >
-          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span id="sync-status-text">Sincronizando abas com a planilha...</span>
-        </span>
-        <span id="tabs-sync-detail" class="hidden md:inline text-slate-500 text-[11px]">
-          3 abas integradas
-        </span>
+  <header class="institutional-header">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 sm:py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <!-- Brasão CBMRS + Identidade -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="cbmrs-emblem" aria-hidden="true" title="Corpo de Bombeiros Militar do RS">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6L12 14v16c0 13.2 8.5 24.4 20 28 11.5-3.6 20-14.8 20-28V14L32 6z" fill="#9b1c1c" stroke="#f5c84c" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M21 21l22 22M43 21L21 43" stroke="#f5c84c" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>
+            <circle cx="32" cy="31" r="9.5" fill="#0c2142" stroke="#f5c84c" stroke-width="2"/>
+            <path d="M32 24.5l1.9 4.2 4.6.4-3.5 3 1.1 4.5L32 34.2l-4.1 2.4 1.1-4.5-3.5-3 4.6-.4L32 24.5z" fill="#ffffff"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight">
+              CONTROLE DODC
+            </h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white/15 text-blue-100 border border-white/15">
+              CBMRS • BG Nº 36/2026
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-blue-100/95 font-medium truncate mt-0.5">
+            2º Comando Regional de Bombeiro Militar — Sede Caxias do Sul
+          </p>
+        </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          id="btn-print"
-          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-medium transition"
+      <!-- Carimbo de sincronização + Ações (Atualizar dados e Imprimir) -->
+      <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-2.5 no-print">
+        <div
+          id="sync-status-pill"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-white/10 text-blue-50 border border-white/15"
+          role="status"
+          aria-live="polite"
         >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="6 9 6 2 18 2 18 9" />
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-            <rect x="6" y="14" width="12" height="8" />
-          </svg>
-          <span>Imprimir</span>
-        </button>
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <span id="sync-status-text">Sincronizando...</span>
+        </div>
 
-        <button
-          type="button"
-          id="btn-refresh"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#163663] hover:bg-[#0f274c] text-white font-semibold transition disabled:opacity-60"
-        >
-          <svg
-            id="refresh-icon"
-            class="w-3.5 h-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btn-print"
+            class="header-action-btn header-action-secondary"
           >
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-            <path d="M3 3v5h5" />
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-            <path d="M16 16h5v5" />
-          </svg>
-          <span id="refresh-label">Atualizar dados</span>
-        </button>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span class="hidden sm:inline">Imprimir</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-refresh"
+            class="header-action-btn header-action-primary"
+          >
+            <svg
+              id="refresh-icon"
+              class="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+            >
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            <span id="refresh-label">Atualizar dados</span>
+          </button>
+        </div>
       </div>
     </div>
-  </div>
+  </header>
 
   <!-- ======================================================================
-       NAVEGAÇÃO ENTRE ABAS + FILTRO GLOBAL PERSISTENTE POR CRBM / BBM
+       NAVEGAÇÃO (3 ABAS GERENCIAIS) + CHIPS DE UNIDADE (SCROLL SUAVE NO MOBILE)
        ====================================================================== -->
-  <nav class="nav-tabs-strip no-print" aria-label="Abas da planilha e filtro regional">
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-      <!-- Abas principais -->
+  <nav class="nav-tabs-strip no-print" aria-label="Navegação e filtro por unidade">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+      <!-- 3 Abas Principais -->
       <div
         id="main-view-tabs"
         role="tablist"
-        aria-label="Seções do painel"
-        class="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0"
+        aria-label="Visões gerenciais"
+        class="horizontal-scroll-row"
       >
         <button
           type="button"
@@ -133,22 +159,22 @@
         </button>
       </div>
 
-      <!-- Filtro global persistente CRBM / BBM -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500 mr-1">
+      <!-- Chips de Filtro por Unidade com Rolagem Horizontal Suave no Celular -->
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="hidden sm:inline text-[11px] font-bold uppercase tracking-wide text-slate-500 shrink-0">
           Unidade:
         </span>
         <div
           id="global-unit-pills"
-          class="flex flex-wrap items-center gap-1.5"
+          class="horizontal-scroll-row"
           role="group"
-          aria-label="Filtro global de CRBM e BBM"
+          aria-label="Filtro por unidade"
         >
-          <button type="button" data-unit="Todos" aria-pressed="true" class="filter-pill px-2.5 py-1 rounded text-[11px] font-bold">Todos</button>
-          <button type="button" data-unit="Sede 2º CRBM" aria-pressed="false" class="filter-pill px-2.5 py-1 rounded text-[11px] font-bold">Sede 2º CRBM</button>
-          <button type="button" data-unit="2º BBM" aria-pressed="false" class="filter-pill px-2.5 py-1 rounded text-[11px] font-bold">2º BBM</button>
-          <button type="button" data-unit="5º BBM" aria-pressed="false" class="filter-pill px-2.5 py-1 rounded text-[11px] font-bold">5º BBM</button>
-          <button type="button" data-unit="7º BBM" aria-pressed="false" class="filter-pill px-2.5 py-1 rounded text-[11px] font-bold">7º BBM</button>
+          <button type="button" data-unit="Todos" aria-pressed="true" class="filter-pill">Todos</button>
+          <button type="button" data-unit="Sede 2º CRBM" aria-pressed="false" class="filter-pill">Sede 2º CRBM</button>
+          <button type="button" data-unit="2º BBM" aria-pressed="false" class="filter-pill">2º BBM</button>
+          <button type="button" data-unit="5º BBM" aria-pressed="false" class="filter-pill">5º BBM</button>
+          <button type="button" data-unit="7º BBM" aria-pressed="false" class="filter-pill">7º BBM</button>
         </div>
       </div>
     </div>
@@ -157,12 +183,12 @@
   <!-- ======================================================================
        CONTEÚDO PRINCIPAL
        ====================================================================== -->
-  <main class="flex-1 w-full max-w-[1440px] mx-auto px-2.5 sm:px-5 py-4 sm:py-5">
-    <!-- Aviso não-bloqueante caso alguma aba esteja em fallback -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-4 sm:py-5 space-y-5">
+    <!-- Aviso explícito caso alguma aba entre em fallback -->
     <div
       id="fallback-notice"
       role="status"
-      class="hidden no-print mb-3 rounded-lg bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+      class="hidden no-print rounded-lg bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs text-amber-950 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
     >
       <div class="flex items-start gap-2">
         <svg class="w-4 h-4 text-amber-700 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -170,9 +196,7 @@
           <line x1="12" y1="8" x2="12" y2="12" />
           <line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
-        <span id="fallback-notice-text">
-          Alguma aba não carregou via CSV ao vivo; dados de fallback em uso.
-        </span>
+        <span id="fallback-notice-text"></span>
       </div>
       <button
         type="button"
@@ -183,369 +207,357 @@
       </button>
     </div>
 
-    <div class="dashboard-sheet rounded-lg overflow-hidden">
-      <!-- 1. BANNER INSTITUCIONAL (TOPO) -->
-      <header class="institutional-banner">
-        <h1 id="banner-line-1" class="banner-line-1">
-          ESTADO DO RIO GRANDE DO SUL - CORPO DE BOMBEIROS MILITAR
-        </h1>
-        <p id="banner-line-2" class="banner-line-2">
-          2º COMANDO REGIONAL DE BOMBEIRO MILITAR - SEDE CAXIAS DO SUL
-        </p>
-        <p id="banner-line-3" class="banner-line-3">
-          PAINEL COMPARATIVO POR FRAÇÃO: QUADRO ORGANIZACIONAL (BG Nº 36/2026) vs. EFETIVO REAL EM ATIVIDADE
-        </p>
-      </header>
-
-      <!-- ====================================================================
-           ABA 1: DASHBOARD (Dashboard_Efetivo_vs_QO)
-           ==================================================================== -->
-      <div id="view-dashboard" class="p-3 sm:p-4 space-y-5">
-        <!-- Dica de interatividade -->
-        <div class="no-print flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 bg-slate-50 border border-slate-200 rounded px-3 py-1.5">
-          <span>
-            <strong class="text-[#163663]">Dica:</strong> passe o mouse sobre os números de efetivo para prévia rápida ou <strong>clique em qualquer número</strong> para abrir a relação nominal completa.
-          </span>
-          <span id="dashboard-unit-indicator" class="font-semibold text-[#163663]">
-            Filtro ativo: Todos
+    <!-- ====================================================================
+         ABA 1: DASHBOARD (Dashboard_Efetivo_vs_QO)
+         ==================================================================== -->
+    <div id="view-dashboard" class="space-y-5">
+      <!-- 5 CARDS DE KPI CLICÁVEIS -->
+      <section aria-label="Indicadores principais">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            Painel Comparativo: QO (BG Nº 36/2026) vs. Efetivo Real em Atividade
+          </h2>
+          <span id="dashboard-scope-badge" class="text-[11px] font-bold text-[#163663] bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+            Escopo: Todos (2º CRBM)
           </span>
         </div>
 
-        <!-- 2. 5 CARDS DE KPI LOGO ABAIXO DO BANNER -->
-        <section aria-label="Indicadores principais do efetivo regional">
-          <div id="kpi-strip" class="kpi-strip rounded-sm overflow-hidden">
-            <!-- KPI 1: QO PREVISTO REGIONAL -->
-            <div class="kpi-card kpi-card-qo">
-              <span class="kpi-title">QO PREVISTO REGIONAL</span>
+        <div class="kpi-grid">
+          <!-- KPI 1: QO PREVISTO REGIONAL -->
+          <div class="kpi-card kpi-card-qo">
+            <button type="button" id="kpi-qo-btn" class="kpi-btn-inner" title="Abrir Quadro Organizacional Oficial">
+              <span class="kpi-title">QO Previsto Regional</span>
               <span id="kpi-qo-value" class="kpi-value">975</span>
               <span id="kpi-qo-sub" class="kpi-sub">Total fixado no BG nº 36/2026</span>
-            </div>
+            </button>
+          </div>
 
-            <!-- KPI 2: EFETIVO REAL PRONTO (INTERATIVO) -->
-            <div class="kpi-card kpi-card-pronto p-0" id="kpi-pronto-wrap">
-              <button type="button" id="kpi-pronto-btn" class="metric-trigger metric-trigger-kpi">
-                <span class="kpi-title">EFETIVO REAL PRONTO</span>
-                <span id="kpi-pronto-value" class="kpi-value">615</span>
-                <span id="kpi-pronto-sub" class="kpi-sub">Militares disponíveis na fração</span>
-              </button>
-            </div>
+          <!-- KPI 2: EFETIVO REAL PRONTO (com barra + % cobertura) -->
+          <div class="kpi-card kpi-card-pronto">
+            <button type="button" id="kpi-pronto-btn" class="kpi-btn-inner metric-trigger metric-trigger-block">
+              <div class="w-full flex items-center justify-between gap-2">
+                <span class="kpi-title">Efetivo Real Pronto</span>
+                <span id="kpi-pronto-pct" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-white/80 text-[#163663]">63,1%</span>
+              </div>
+              <span id="kpi-pronto-value" class="kpi-value">615</span>
+              <div class="w-full">
+                <span id="kpi-pronto-sub" class="kpi-sub block">Militares disponíveis na fração</span>
+                <div class="kpi-progress-track">
+                  <div id="kpi-pronto-bar" class="kpi-progress-fill" style="width: 63.1%"></div>
+                </div>
+              </div>
+            </button>
+          </div>
 
-            <!-- KPI 3: CLARO REAL (DÉFICIT) -->
-            <div class="kpi-card kpi-card-claro">
-              <span class="kpi-title">CLARO REAL (DÉFICIT)</span>
+          <!-- KPI 3: CLARO REAL (DÉFICIT) -->
+          <div class="kpi-card kpi-card-claro">
+            <button type="button" id="kpi-claro-btn" class="kpi-btn-inner" title="Ir para comparativo de déficit por fração">
+              <span class="kpi-title">Claro Real (Déficit)</span>
               <span id="kpi-claro-value" class="kpi-value">360</span>
               <span id="kpi-claro-sub" class="kpi-sub">Vagas abertas sem cobertura</span>
-            </div>
-
-            <!-- KPI 4: MILITARES CEDIDOS (TOTAL) (INTERATIVO) -->
-            <div class="kpi-card kpi-card-cedidos p-0" id="kpi-cedidos-wrap">
-              <button type="button" id="kpi-cedidos-btn" class="metric-trigger metric-trigger-kpi">
-                <span class="kpi-title">MILITARES CEDIDOS (TOTAL)</span>
-                <span id="kpi-cedidos-value" class="kpi-value">2</span>
-                <span id="kpi-cedidos-sub" class="kpi-sub">Removidos do cálculo de pronto</span>
-              </button>
-            </div>
-
-            <!-- KPI 5: FORÇA SUPLEMENTAR (INTERATIVO) -->
-            <div class="kpi-card kpi-card-suplementar p-0" id="kpi-suplementar-wrap">
-              <button type="button" id="kpi-suplementar-btn" class="metric-trigger metric-trigger-kpi">
-                <span class="kpi-title">FORÇA SUPLEMENTAR</span>
-                <span id="kpi-suplementar-value" class="kpi-value">112</span>
-                <span id="kpi-suplementar-sub" class="kpi-sub">PME + Temporários + CAB</span>
-              </button>
-            </div>
+            </button>
           </div>
-        </section>
 
-        <!-- 3. QUADRO DE MILITARES CEDIDOS POR BATALHÃO (BBM) -->
-        <section aria-labelledby="titulo-cedidos">
-          <h2 id="titulo-cedidos" class="section-band">
-            QUADRO DE MILITARES CEDIDOS POR BATALHÃO (BBM) — DETALHAMENTO DO EFETIVO DESCONTADO DA PONTA
+          <!-- KPI 4: MILITARES CEDIDOS -->
+          <div class="kpi-card kpi-card-cedidos">
+            <button type="button" id="kpi-cedidos-btn" class="kpi-btn-inner metric-trigger metric-trigger-block">
+              <span class="kpi-title">Militares Cedidos</span>
+              <span id="kpi-cedidos-value" class="kpi-value">2</span>
+              <span id="kpi-cedidos-sub" class="kpi-sub">Removidos do cálculo de pronto</span>
+            </button>
+          </div>
+
+          <!-- KPI 5: FORÇA SUPLEMENTAR -->
+          <div class="kpi-card kpi-card-suplementar">
+            <button type="button" id="kpi-suplementar-btn" class="kpi-btn-inner metric-trigger metric-trigger-block">
+              <span class="kpi-title">Força Suplementar</span>
+              <span id="kpi-suplementar-value" class="kpi-value">112</span>
+              <span id="kpi-suplementar-sub" class="kpi-sub">PME + Temporários + CAB</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAIXA DE CARDS DE RESUMO POR BATALHÃO (SEMÁFORO + X / Y + VER DETALHES ›) -->
+      <section aria-label="Resumo por Batalhão">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+            Resumo por Batalhão (Efetivo Pronto / QO Previsto)
           </h2>
-          <div class="mobile-scroll-hint no-print">
-            <span>Deslize lateralmente para ver todas as colunas</span>
-            <span aria-hidden="true">→</span>
-          </div>
-          <div class="table-scroll-wrapper">
-            <table class="sheet-table table-cedidos">
-              <thead>
-                <tr>
-                  <th scope="col" class="col-text w-[170px]">Batalhão (BBM) / Unidade de Origem</th>
-                  <th scope="col" class="w-[82px]">Cedidos a Outras OBMs (CBMRS)</th>
-                  <th scope="col" class="w-[98px]">Cedidos a Órgãos Externos (Prefeituras/SSP/DC)</th>
-                  <th scope="col" class="w-[88px]">Total de Cedidos no BBM</th>
-                  <th scope="col" class="w-[78px]">Prazo Determinado</th>
-                  <th scope="col" class="w-[86px]">Prazo Indeterminado</th>
-                  <th scope="col" class="w-[92px]">Efetivo Carreira Cadastrado</th>
-                  <th scope="col" class="w-[78px]">% do Efetivo Cedido</th>
-                  <th scope="col" class="col-text w-[165px]">Status / Destinos Recorrentes</th>
-                  <th scope="col" class="col-text w-[165px]">Impacto nas Escalas de Socorro</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-cedidos"></tbody>
-            </table>
-          </div>
-        </section>
+          <span class="hidden sm:inline text-[11px] text-slate-500">
+            Clique nos números para listar militares ou em <strong>Ver detalhes ›</strong> para filtrar
+          </span>
+        </div>
+        <div id="bbm-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </section>
 
-        <!-- 4. COMPARATIVO DETALHADO POR FRAÇÃO -->
-        <section aria-labelledby="titulo-comparativo">
-          <div class="section-band flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-            <h2 id="titulo-comparativo">
-              COMPARATIVO DETALHADO POR FRAÇÃO: PREVISTO EM QO (BG 36/2026) vs. EFETIVO REAL EM ATIVIDADE
-            </h2>
-          </div>
-
-          <!-- Busca rápida na tabela Comparativo -->
-          <div class="no-print bg-[#f8fafc] border-x border-[#cbd5e1] px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <span class="text-[11px] text-slate-600">
-              Clique nos números de efetivo para abrir os militares correspondentes de <strong>Base_Controle_Efetivo</strong>.
-            </span>
-            <div class="relative w-full sm:w-72">
-              <label for="search-fracao" class="sr-only">Buscar fração ou município</label>
-              <input
-                type="search"
-                id="search-fracao"
-                placeholder="Filtrar fração ou município..."
-                autocomplete="off"
-                class="w-full px-2.5 py-1 text-xs bg-white border border-slate-300 rounded text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#163663]/25 focus:border-[#163663]"
-              />
-            </div>
-          </div>
-
-          <div class="mobile-scroll-hint no-print">
-            <span>Deslize lateralmente para ver todas as colunas</span>
-            <span aria-hidden="true">→</span>
-          </div>
-          <div class="table-scroll-wrapper">
-            <table class="sheet-table table-comparativo">
-              <thead>
-                <tr>
-                  <th scope="col" class="col-text min-w-[270px]">Fração / Subunidade Operacional</th>
-                  <th scope="col">QO Previsto (BG nº 36)</th>
-                  <th scope="col">Carreira Cadastrado</th>
-                  <th scope="col">(-) Militares Cedidos</th>
-                  <th scope="col">(-) Afastados / LTS</th>
-                  <th scope="col">(=) Efetivo Real Pronto (Fração)</th>
-                  <th scope="col">Claro Real (Déficit QO)</th>
-                  <th scope="col">% Cobertura do QO</th>
-                  <th scope="col">(+) PME</th>
-                  <th scope="col">(+) Temporário</th>
-                  <th scope="col">(+) CAB</th>
-                  <th scope="col">(+) Total Suplementar</th>
-                  <th scope="col">(=) Força Total em Serviço</th>
-                </tr>
-              </thead>
-              <tbody id="tbody-comparativo"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- 5. QUADROS CONSOLIDADOS INFERIORES -->
-        <section aria-label="Resumos consolidados por unidade" class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-1">
-          <div>
-            <h2 class="section-band">
-              RESUMO CONSOLIDADO POR BATALHÃO (BASE PARA ANÁLISE GRÁFICA)
-            </h2>
-            <div class="table-scroll-wrapper">
-              <table class="sheet-table table-compact">
-                <thead>
-                  <tr>
-                    <th scope="col" class="col-text">Batalhão / OBM</th>
-                    <th scope="col">QO Previsto (BG 36)</th>
-                    <th scope="col">Efetivo Real Pronto</th>
-                    <th scope="col">Força Total em Serviço</th>
-                    <th scope="col">Total Cedidos</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-resumo-consolidado"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <div>
-            <h2 class="section-band">
-              DETALHAMENTO DE EFETIVO SUPLEMENTAR POR UNIDADE (PME, TEMPORÁRIO E CAB)
-            </h2>
-            <div class="table-scroll-wrapper">
-              <table class="sheet-table table-compact">
-                <thead>
-                  <tr>
-                    <th scope="col" class="col-text">Batalhão / OBM</th>
-                    <th scope="col">PME</th>
-                    <th scope="col">Temporário (Sd Temp)</th>
-                    <th scope="col">CAB</th>
-                    <th scope="col">Total Suplementar</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-suplementar"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- 6. GRÁFICO: DIAGNÓSTICO REGIONAL -->
-        <section aria-labelledby="titulo-grafico" class="pt-1">
-          <div class="border border-[#cbd5e1] rounded-sm bg-white p-3.5 sm:p-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-              <h2 id="titulo-grafico" class="text-sm sm:text-base font-bold text-slate-700">
-                Diagnóstico Regional: QO Previsto (BG 36) vs. Efetivo Real Pronto vs. Força Total em Atividade
-              </h2>
-              <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="w-3 h-3 rounded-xs bg-[#163663] inline-block"></span>
-                  QO Previsto (BG 36)
-                </span>
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="w-3 h-3 rounded-xs bg-[#0b6fa4] inline-block"></span>
-                  Efetivo Real Pronto
-                </span>
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="w-3 h-3 rounded-xs bg-[#d96b00] inline-block"></span>
-                  Força Total em Serviço
-                </span>
-              </div>
-            </div>
-            <div id="regional-chart-container" class="w-full overflow-x-auto"></div>
-          </div>
-        </section>
-      </div>
-
-      <!-- ====================================================================
-           ABA 2: BASE EFETIVO (Base_Controle_Efetivo — gid=0)
-           ==================================================================== -->
-      <div id="view-base" class="hidden p-3 sm:p-4 space-y-4">
+      <!-- COMPARATIVO DETALHADO POR FRAÇÃO (HÍBRIDO: TABELA STICKY DESKTOP / CARDS MOBILE) -->
+      <section id="sec-comparativo" aria-labelledby="titulo-comparativo" class="panel-card">
         <div class="section-band flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <h2>BASE DE REGISTRO NOMINAL E SITUAÇÃO DE EFETIVO — 2º CRBM (Base_Controle_Efetivo)</h2>
-          <span id="base-counter" class="text-[11px] font-semibold text-blue-100">0 registros</span>
+          <h2 id="titulo-comparativo">
+            COMPARATIVO DETALHADO POR FRAÇÃO: PREVISTO EM QO (BG 36/2026) vs. EFETIVO REAL EM ATIVIDADE
+          </h2>
         </div>
 
-        <div class="no-print grid grid-cols-1 md:grid-cols-12 gap-2.5 bg-[#f8fafc] p-3 border border-[#cbd5e1] rounded-sm">
-          <div class="md:col-span-4">
-            <label for="base-search" class="sr-only">Buscar militar</label>
+        <!-- Barra de busca rápida -->
+        <div class="no-print bg-[#f8fafc] border-b border-[#cbd5e1] px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span class="text-[11px] text-slate-600">
+            Clique em qualquer métrica de efetivo para abrir a relação nominal de <strong>Base_Controle_Efetivo</strong>.
+          </span>
+          <div class="relative w-full sm:w-72">
+            <label for="search-fracao" class="sr-only">Buscar fração ou município</label>
             <input
               type="search"
-              id="base-search"
-              placeholder="Buscar nome, nome de guerra, matrícula, fração ou função..."
-              class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-[#163663]/25 focus:border-[#163663]"
+              id="search-fracao"
+              placeholder="Filtrar fração ou município..."
+              autocomplete="off"
+              class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-md text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#163663]/25 focus:border-[#163663]"
             />
           </div>
-          <div class="md:col-span-3">
-            <label for="base-situacao-filter" class="sr-only">Filtrar por situação</label>
-            <select id="base-situacao-filter" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded">
-              <option value="all">Situação: Todas</option>
-            </select>
-          </div>
-          <div class="md:col-span-3">
-            <label for="base-categoria-filter" class="sr-only">Filtrar por categoria</label>
-            <select id="base-categoria-filter" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded">
-              <option value="all">Vínculo: Todos</option>
-              <option value="carreira">Efetivo Carreira</option>
-              <option value="pme">PME</option>
-              <option value="temporario">Soldado Temporário</option>
-              <option value="cab">CAB</option>
-              <option value="suplementar">Toda Força Suplementar</option>
-            </select>
-          </div>
-          <div class="md:col-span-2 flex gap-1.5">
-            <button
-              type="button"
-              id="btn-base-copy"
-              class="flex-1 px-2.5 py-1.5 text-xs font-semibold rounded bg-[#163663] hover:bg-[#0f274c] text-white transition"
-            >
-              Copiar lista
-            </button>
-            <button
-              type="button"
-              id="btn-base-clear"
-              class="px-2.5 py-1.5 text-xs font-semibold rounded bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition"
-            >
-              Limpar
-            </button>
-          </div>
         </div>
 
-        <div class="mobile-scroll-hint no-print">
-          <span>Deslize lateralmente para ver todas as colunas</span>
-          <span aria-hidden="true">→</span>
-        </div>
-        <div class="table-scroll-wrapper">
-          <table class="sheet-table table-base">
+        <!-- DESKTOP (>= 768px): Tabela com 1ª coluna fixa + cabeçalho fixo + micro-barras -->
+        <div class="desktop-only-table table-scroll-wrapper">
+          <table class="sheet-table table-comparativo sticky-first-col">
             <thead>
               <tr>
-                <th scope="col">Batalhão (BBM)</th>
-                <th scope="col">Fração / Subunidade</th>
-                <th scope="col">Posto / Graduação</th>
-                <th scope="col">Nome Completo</th>
-                <th scope="col">Id. Func.</th>
-                <th scope="col">Situação</th>
-                <th scope="col">Destino / Função</th>
-                <th scope="col">COV</th>
+                <th scope="col" class="col-text min-w-[270px]">Fração / Subunidade Operacional</th>
+                <th scope="col">QO Previsto (BG 36)</th>
+                <th scope="col">Carreira Cadastrado</th>
+                <th scope="col">(-) Cedidos</th>
+                <th scope="col">(-) Afastados / LTS</th>
+                <th scope="col">(=) Efetivo Real Pronto</th>
+                <th scope="col">Claro Real (Déficit)</th>
+                <th scope="col">% Cobertura</th>
+                <th scope="col">(+) PME</th>
+                <th scope="col">(+) Temporário</th>
+                <th scope="col">(+) CAB</th>
+                <th scope="col">(+) Total Suplementar</th>
+                <th scope="col">(=) Força Total</th>
               </tr>
             </thead>
-            <tbody id="tbody-base-efetivo"></tbody>
+            <tbody id="tbody-comparativo"></tbody>
           </table>
         </div>
-      </div>
 
-      <!-- ====================================================================
-           ABA 3: QO OFICIAL (QO_BG36_Oficial — gid=3)
-           ==================================================================== -->
-      <div id="view-qo" class="hidden p-3 sm:p-4 space-y-4">
-        <div class="section-band flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <h2 id="titulo-qo-oficial">QUADRO ORGANIZACIONAL (QO) FIXADO (BG Nº 36/2026) vs. EFETIVO REAL EM ATIVIDADE — 2º CRBM</h2>
-          <span class="text-[11px] font-semibold text-blue-100">Aba QO_BG36_Oficial</span>
+        <!-- MOBILE (< 768px): Cartões compactos por fração -->
+        <div id="mobile-comparativo-cards" class="mobile-only-cards p-3 space-y-3 bg-[#f4f7fb]"></div>
+      </section>
+
+      <!-- QUADRO DE MILITARES CEDIDOS POR BATALHÃO (HÍBRIDO DESKTOP / MOBILE) -->
+      <section id="sec-cedidos" aria-labelledby="titulo-cedidos" class="panel-card">
+        <h2 id="titulo-cedidos" class="section-band">
+          QUADRO DE MILITARES CEDIDOS POR BATALHÃO (BBM) — DETALHAMENTO DO EFETIVO DESCONTADO DA PONTA
+        </h2>
+
+        <!-- DESKTOP (>= 768px) -->
+        <div class="desktop-only-table table-scroll-wrapper">
+          <table class="sheet-table table-cedidos sticky-first-col">
+            <thead>
+              <tr>
+                <th scope="col" class="col-text w-[185px]">Batalhão (BBM) / Unidade</th>
+                <th scope="col" class="w-[82px]">Outras OBMs (CBMRS)</th>
+                <th scope="col" class="w-[96px]">Órgãos Externos</th>
+                <th scope="col" class="w-[88px]">Total Cedidos</th>
+                <th scope="col" class="w-[78px]">Prazo Det.</th>
+                <th scope="col" class="w-[86px]">Prazo Indet.</th>
+                <th scope="col" class="w-[92px]">Carreira Cadastrado</th>
+                <th scope="col" class="w-[78px]">% Cedido</th>
+                <th scope="col" class="col-text w-[165px]">Destinos Recorrentes</th>
+                <th scope="col" class="col-text w-[165px]">Impacto nas Escalas</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-cedidos"></tbody>
+          </table>
         </div>
 
-        <div class="no-print bg-[#f8fafc] border border-[#cbd5e1] px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
-          <span class="text-slate-600">
-            Clique nos números de efetivo <strong>Real</strong>, <strong>PME</strong>, <strong>Sd Temp</strong>, <strong>TOTAL REAL</strong> ou <strong>FORÇA TOTAL</strong> para abrir a relação nominal.
-          </span>
+        <!-- MOBILE (< 768px): Cartões compactos de cedidos -->
+        <div id="mobile-cedidos-cards" class="mobile-only-cards p-3 space-y-2.5 bg-[#f4f7fb]"></div>
+      </section>
+
+      <!-- GRÁFICO + DETALHAMENTO SUPLEMENTAR -->
+      <section aria-label="Análise gráfica e força suplementar" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 panel-card p-3.5 sm:p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#0c2142]">
+              Diagnóstico Regional: QO vs. Pronto vs. Força Total
+            </h2>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-slate-600">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-[#163663] inline-block"></span>
+                QO (BG 36)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-[#0b6fa4] inline-block"></span>
+                Efetivo Pronto
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-xs bg-[#d96b00] inline-block"></span>
+                Força Total
+              </span>
+            </div>
+          </div>
+          <div id="regional-chart-container" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <div class="lg:col-span-5 panel-card flex flex-col">
+          <h2 class="section-band">
+            EFETIVO SUPLEMENTAR POR UNIDADE (PME, TEMPORÁRIO E CAB)
+          </h2>
+          <div class="desktop-only-table table-scroll-wrapper flex-1">
+            <table class="sheet-table table-compact sticky-first-col">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-text">Batalhão / OBM</th>
+                  <th scope="col">PME</th>
+                  <th scope="col">Temp.</th>
+                  <th scope="col">CAB</th>
+                  <th scope="col">Total Supl.</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-suplementar"></tbody>
+            </table>
+          </div>
+          <div id="mobile-suplementar-cards" class="mobile-only-cards p-3 space-y-2 bg-[#f4f7fb]"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         ABA 2: BASE EFETIVO (Base_Controle_Efetivo — gid=0)
+         ==================================================================== -->
+    <div id="view-base" class="hidden panel-card">
+      <div class="section-band flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2>BASE NOMINAL DE EFETIVO — 2º CRBM (Base_Controle_Efetivo)</h2>
+        <span id="base-counter" class="text-[11px] font-semibold text-blue-100">0 registros</span>
+      </div>
+
+      <div class="no-print grid grid-cols-1 md:grid-cols-12 gap-2.5 bg-[#f8fafc] p-3 border-b border-[#cbd5e1]">
+        <div class="md:col-span-4">
+          <label for="base-search" class="sr-only">Buscar militar</label>
           <input
             type="search"
-            id="qo-search"
-            placeholder="Filtrar fração, pelotão ou observação..."
-            class="w-full sm:w-72 px-2.5 py-1 text-xs bg-white border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-[#163663]/25 focus:border-[#163663]"
+            id="base-search"
+            placeholder="Buscar nome, nome de guerra, matrícula, fração ou função..."
+            class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#163663]/25 focus:border-[#163663]"
           />
         </div>
-
-        <div class="mobile-scroll-hint no-print">
-          <span>Deslize lateralmente para ver todos os postos e graduações</span>
-          <span aria-hidden="true">→</span>
+        <div class="md:col-span-3">
+          <label for="base-situacao-filter" class="sr-only">Filtrar por situação</label>
+          <select id="base-situacao-filter" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-md">
+            <option value="all">Situação: Todas</option>
+          </select>
         </div>
-        <div class="table-scroll-wrapper">
-          <table class="sheet-table table-qo">
-            <thead>
-              <tr>
-                <th scope="col" rowspan="2" class="col-text min-w-[240px]">Unidade / OBM / Fração</th>
-                <th scope="colgroup" colspan="2">Cel</th>
-                <th scope="colgroup" colspan="2">TCel</th>
-                <th scope="colgroup" colspan="2">Maj</th>
-                <th scope="colgroup" colspan="2">Cap</th>
-                <th scope="colgroup" colspan="2">1º Ten</th>
-                <th scope="colgroup" colspan="2">1º Sgt</th>
-                <th scope="colgroup" colspan="2">2º Sgt</th>
-                <th scope="colgroup" colspan="2">Sd</th>
-                <th scope="colgroup" colspan="3">Força Suplementar (Real)</th>
-                <th scope="colgroup" colspan="4">CONSOLIDADO TOTAL</th>
-                <th scope="col" rowspan="2" class="col-text min-w-[160px]">Observações / Notas</th>
-              </tr>
-              <tr class="sub-header">
-                <th scope="col">QO</th><th scope="col">Real</th>
-                <th scope="col">QO</th><th scope="col">Real</th>
-                <th scope="col">QO</th><th scope="col">Real</th>
-                <th scope="col">QO</th><th scope="col">Real</th>
-                <th scope="col">QO</th><th scope="col">Real</th>
-                <th scope="col">QO</th><th scope="col">Real</th>
-                <th scope="col">QO</th><th scope="col">Real</th>
-                <th scope="col">QO</th><th scope="col">Real</th>
-                <th scope="col">PME</th><th scope="col">Sd Temp</th><th scope="col">CAB</th>
-                <th scope="col">TOTAL QO</th><th scope="col">TOTAL REAL</th><th scope="col">TOTAL SUPL.</th><th scope="col">FORÇA TOTAL</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-qo-oficial"></tbody>
-          </table>
+        <div class="md:col-span-3">
+          <label for="base-categoria-filter" class="sr-only">Filtrar por vínculo</label>
+          <select id="base-categoria-filter" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-md">
+            <option value="all">Vínculo: Todos</option>
+            <option value="carreira">Efetivo Carreira</option>
+            <option value="pme">PME</option>
+            <option value="temporario">Soldado Temporário</option>
+            <option value="cab">CAB</option>
+            <option value="suplementar">Toda Força Suplementar</option>
+          </select>
+        </div>
+        <div class="md:col-span-2 flex gap-1.5">
+          <button
+            type="button"
+            id="btn-base-copy"
+            class="flex-1 px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[#163663] hover:bg-[#0c2142] text-white transition"
+          >
+            Copiar lista
+          </button>
+          <button
+            type="button"
+            id="btn-base-clear"
+            class="px-2.5 py-1.5 text-xs font-semibold rounded-md bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition"
+          >
+            Limpar
+          </button>
         </div>
       </div>
+
+      <!-- DESKTOP -->
+      <div class="desktop-only-table table-scroll-wrapper">
+        <table class="sheet-table table-base sticky-first-col">
+          <thead>
+            <tr>
+              <th scope="col">Nome Completo</th>
+              <th scope="col">Posto / Graduação</th>
+              <th scope="col">Id. Func.</th>
+              <th scope="col">Batalhão (BBM)</th>
+              <th scope="col">Fração / Subunidade</th>
+              <th scope="col">Situação</th>
+              <th scope="col">Destino / Função</th>
+              <th scope="col">COV</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-base-efetivo"></tbody>
+        </table>
+      </div>
+
+      <!-- MOBILE -->
+      <div id="mobile-base-cards" class="mobile-only-cards p-3 space-y-2.5 bg-[#f4f7fb]"></div>
+    </div>
+
+    <!-- ====================================================================
+         ABA 3: QO OFICIAL (QO_BG36_Oficial — gid=3)
+         ==================================================================== -->
+    <div id="view-qo" class="hidden panel-card">
+      <div class="section-band flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 id="titulo-qo-oficial">QUADRO ORGANIZACIONAL (QO) FIXADO (BG Nº 36/2026) vs. EFETIVO REAL EM ATIVIDADE — 2º CRBM</h2>
+        <span class="text-[11px] font-semibold text-blue-100">QO_BG36_Oficial</span>
+      </div>
+
+      <div class="no-print bg-[#f8fafc] border-b border-[#cbd5e1] px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+        <span class="text-slate-600">
+          Clique nos valores de efetivo <strong>Real</strong>, <strong>PME</strong>, <strong>Sd Temp</strong>, <strong>TOTAL REAL</strong> ou <strong>FORÇA TOTAL</strong> para abrir a relação nominal.
+        </span>
+        <input
+          type="search"
+          id="qo-search"
+          placeholder="Filtrar fração, pelotão ou observação..."
+          class="w-full sm:w-72 px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#163663]/25 focus:border-[#163663]"
+        />
+      </div>
+
+      <!-- DESKTOP -->
+      <div class="desktop-only-table table-scroll-wrapper">
+        <table class="sheet-table table-qo sticky-first-col">
+          <thead>
+            <tr class="header-top">
+              <th scope="col" rowspan="2" class="col-text min-w-[240px]">Unidade / OBM / Fração</th>
+              <th scope="colgroup" colspan="2">Cel</th>
+              <th scope="colgroup" colspan="2">TCel</th>
+              <th scope="colgroup" colspan="2">Maj</th>
+              <th scope="colgroup" colspan="2">Cap</th>
+              <th scope="colgroup" colspan="2">1º Ten</th>
+              <th scope="colgroup" colspan="2">1º Sgt</th>
+              <th scope="colgroup" colspan="2">2º Sgt</th>
+              <th scope="colgroup" colspan="2">Sd</th>
+              <th scope="colgroup" colspan="3">Suplementar (Real)</th>
+              <th scope="colgroup" colspan="4">CONSOLIDADO TOTAL</th>
+              <th scope="col" rowspan="2" class="col-text min-w-[160px]">Observações / Notas</th>
+            </tr>
+            <tr class="sub-header">
+              <th scope="col">QO</th><th scope="col">Real</th>
+              <th scope="col">QO</th><th scope="col">Real</th>
+              <th scope="col">QO</th><th scope="col">Real</th>
+              <th scope="col">QO</th><th scope="col">Real</th>
+              <th scope="col">QO</th><th scope="col">Real</th>
+              <th scope="col">QO</th><th scope="col">Real</th>
+              <th scope="col">QO</th><th scope="col">Real</th>
+              <th scope="col">QO</th><th scope="col">Real</th>
+              <th scope="col">PME</th><th scope="col">Sd Temp</th><th scope="col">CAB</th>
+              <th scope="col">TOTAL QO</th><th scope="col">TOTAL REAL</th><th scope="col">TOTAL SUPL.</th><th scope="col">FORÇA TOTAL</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-qo-oficial"></tbody>
+        </table>
+      </div>
+
+      <!-- MOBILE -->
+      <div id="mobile-qo-cards" class="mobile-only-cards p-3 space-y-2.5 bg-[#f4f7fb]"></div>
     </div>
   </main>
 
@@ -555,7 +567,7 @@
   <div id="metric-tooltip" class="metric-tooltip" role="tooltip" aria-hidden="true"></div>
 
   <!-- ======================================================================
-       DRAWER LATERAL / MODAL DE DRILL-DOWN NOMINAL
+       GAVETA LATERAL / MODAL DE DRILL-DOWN NOMINAL
        ====================================================================== -->
   <div
     id="drilldown-drawer"
@@ -565,8 +577,7 @@
     aria-labelledby="drawer-title"
   >
     <div class="drawer-panel">
-      <!-- Cabeçalho do Drawer -->
-      <div class="px-5 py-4 bg-[#0f274c] text-white flex items-start justify-between gap-3 border-b-2 border-[#1b3d6e]">
+      <div class="px-5 py-4 bg-[#0c2142] text-white flex items-start justify-between gap-3 border-b-2 border-[#1b3d6e]">
         <div class="min-w-0">
           <p class="text-[10px] font-bold uppercase tracking-wider text-blue-200">
             Detalhamento Nominal • Base_Controle_Efetivo
@@ -594,7 +605,7 @@
         </button>
       </div>
 
-      <!-- Aviso de divergência de chave/grafia -->
+      <!-- Aviso de divergência: X na base vs. Y no quadro -->
       <div
         id="drawer-divergence-alert"
         class="hidden mx-4 mt-3 p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs text-amber-950 flex items-start gap-2.5"
@@ -608,7 +619,7 @@
         <div id="drawer-divergence-text" class="leading-relaxed"></div>
       </div>
 
-      <!-- Barra de busca interna + Copiar lista -->
+      <!-- Busca interna + Copiar lista -->
       <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row gap-2">
         <div class="relative flex-1">
           <label for="drawer-search" class="sr-only">Buscar na lista</label>
@@ -623,7 +634,7 @@
         <button
           type="button"
           id="btn-copy-drawer"
-          class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold bg-[#163663] hover:bg-[#0f274c] text-white transition shrink-0"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold bg-[#163663] hover:bg-[#0c2142] text-white transition shrink-0"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
@@ -651,16 +662,16 @@
   </div>
 
   <!-- ======================================================================
-       RODAPÉ
+       RODAPÉ LIMPO (APENAS AVISO DE ÚLTIMA SINCRONIZAÇÃO)
        ====================================================================== -->
   <footer class="mt-auto bg-white border-t border-slate-200 text-xs text-slate-500">
     <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-        <span class="font-bold text-[#0f274c]">Controle DODC - 2º CRBM</span>
+        <span class="font-bold text-[#0c2142]">CONTROLE DODC — 2º CRBM</span>
         <span class="hidden sm:inline text-slate-300">•</span>
         <span>
           Última sincronização:
-          <strong id="last-sync" class="text-slate-700 font-semibold">Aguardando...</strong>
+          <strong id="last-sync" class="text-slate-700 font-semibold">Carregando...</strong>
         </span>
       </div>
     </div>
@@ -668,7 +679,7 @@
 
   <!-- PapaParse via CDN -->
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-  <!-- Configuração, fallback e lógica multi-abas + drill-down -->
+  <!-- Configuração, fallback e lógica híbrida -->
   <script src="config.js"></script>
   <script src="fallback-data.js"></script>
   <script src="app.js"></script>

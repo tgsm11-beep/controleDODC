@@ -1,40 +1,35 @@
 /* ==========================================================================
    Controle DODC - 2º CRBM
-   Estilos fiéis à aba Dashboard_Efetivo_vs_QO + Multi-Abas e Drill-Down
+   Layout Híbrido Responsivo (Desktop com Sticky + Mobile com Cards Compactos)
    ========================================================================== */
 
 :root {
-  /* Paleta institucional exata da planilha */
-  --navy-deep: #0f274c;
+  --navy-deep: #0c2142;
   --navy-mid: #163663;
   --navy-header: #1b3d6e;
+  --bm-crimson: #9b1c1c;
+  --bm-gold: #d4a11e;
 
   /* 5 Cards KPI */
   --kpi-qo-bg: #132d54;
   --kpi-qo-text: #ffffff;
-
   --kpi-pronto-bg: #e8eff8;
   --kpi-pronto-text: #163663;
-
   --kpi-claro-bg: #f8d8dc;
   --kpi-claro-text: #9b1c1c;
-
   --kpi-cedidos-bg: #fff2cc;
   --kpi-cedidos-text: #7c5300;
-
   --kpi-suplementar-bg: #dff0fb;
   --kpi-suplementar-text: #0b5394;
 
-  /* Destaques de tabela */
+  /* Tabelas e superfícies */
   --cedidos-highlight: #fff2cc;
   --cedidos-header-bg: #dce6f2;
   --subtotal-bg: #e2ecf7;
   --section-group-bg: #eef4fb;
   --row-alt-bg: #f8fafc;
   --border-grid: #cbd5e1;
-  --border-grid-soft: #d9e1ec;
-
-  /* Superfícies gerais */
+  --border-grid-soft: #dce3ee;
   --page-bg: #eef2f7;
   --sheet-bg: #ffffff;
   --text-main: #1e293b;
@@ -62,24 +57,127 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Barra superior utilitária */
-.toolbar-strip {
-  background-color: #ffffff;
-  border-bottom: 1px solid #dbe2ec;
+/* ==========================================================================
+   VISIBILIDADE HÍBRIDA STRICT (DESKTOP >= 768px vs MOBILE < 768px)
+   ========================================================================== */
+.desktop-only-table {
+  display: none;
 }
 
-/* Barra de navegação entre abas + filtro global de CRBM/BBM */
-.nav-tabs-strip {
-  background-color: #f8fafc;
-  border-bottom: 1px solid #d5dde8;
+.mobile-only-cards {
+  display: block;
 }
 
-.main-tab-btn {
-  position: relative;
+@media (min-width: 768px) {
+  .desktop-only-table {
+    display: block;
+  }
+  .mobile-only-cards {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   1. CABEÇALHO INSTITUCIONAL COMPACTO (AZUL-MARINHO + BRASÃO CBMRS)
+   ========================================================================== */
+.institutional-header {
+  background: linear-gradient(135deg, #0b1e3d 0%, #14325e 62%, #1b3f73 100%);
+  color: #ffffff;
+  border-bottom: 3px solid var(--bm-crimson);
+  box-shadow: 0 4px 16px rgba(12, 33, 66, 0.22);
+}
+
+.cbmrs-emblem {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+@media (min-width: 640px) {
+  .cbmrs-emblem {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+.header-action-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.55rem 0.9rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.header-action-secondary {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.header-action-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.header-action-primary {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.header-action-primary:hover {
+  background-color: #991b1b;
+}
+
+.header-action-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   NAVEGAÇÃO DE ABAS E CHIPS DE UNIDADE (ROLAGEM HORIZONTAL SUAVE NO MOBILE)
+   ========================================================================== */
+.nav-tabs-strip {
+  background-color: #ffffff;
+  border-bottom: 1px solid #d5dde8;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 8px rgba(15, 39, 76, 0.05);
+}
+
+.horizontal-scroll-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  padding-bottom: 2px;
+}
+
+.horizontal-scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.main-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
   font-size: 0.78rem;
   font-weight: 700;
   color: #475569;
@@ -89,11 +187,12 @@ body {
   cursor: pointer;
   transition: all 0.14s ease;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .main-tab-btn:hover {
   color: var(--navy-deep);
-  background-color: #e9eff7;
+  background-color: #eef3fa;
 }
 
 .main-tab-btn[aria-selected="true"] {
@@ -114,83 +213,56 @@ body {
 }
 
 .main-tab-btn[aria-selected="true"] .tab-badge {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
 
-/* Folha principal estilo planilha */
-.dashboard-sheet {
-  background-color: var(--sheet-bg);
-  border: 1px solid #d5dde8;
-  box-shadow: 0 6px 24px -10px rgba(15, 39, 76, 0.14);
-}
-
-/* 1. Banner Institucional (topo) */
-.institutional-banner {
-  background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
-  color: #ffffff;
-  text-align: center;
-  padding: 0.95rem 1rem;
-  border-bottom: 3px solid #0a1b36;
-}
-
-.banner-line-1 {
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  line-height: 1.35;
-}
-
-.banner-line-2 {
-  font-size: 0.85rem;
+/* Chips de filtro por unidade */
+.filter-pill {
+  background-color: #f8fafc;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 9999px;
+  padding: 0.34rem 0.75rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  letter-spacing: 0.025em;
-  line-height: 1.35;
-  color: #f1f5f9;
-  margin-top: 0.12rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.14s ease;
 }
 
-.banner-line-3 {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.35;
-  color: #dbe7f6;
-  margin-top: 0.25rem;
+.filter-pill:hover {
+  background-color: #e9eff8;
+  color: var(--navy-deep);
+  border-color: #94a3b8;
 }
 
-@media (min-width: 768px) {
-  .banner-line-1 {
-    font-size: 1rem;
-  }
-  .banner-line-2 {
-    font-size: 0.94rem;
-  }
-  .banner-line-3 {
-    font-size: 0.8rem;
-  }
+.filter-pill[aria-pressed="true"],
+.filter-pill[aria-pressed="true"]:hover {
+  background-color: var(--navy-mid) !important;
+  color: #ffffff !important;
+  border-color: var(--navy-deep) !important;
+  box-shadow: 0 2px 6px rgba(15, 39, 76, 0.2);
 }
 
-/* 2. Grid dos 5 Cards KPI */
-.kpi-strip {
+/* ==========================================================================
+   2. CARDS KPI CLICÁVEIS (5 CARDS)
+   ========================================================================== */
+.kpi-grid {
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 0;
-  border: 1px solid var(--border-grid);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
 }
 
-@media (min-width: 640px) {
-  .kpi-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .kpi-card-qo {
-    grid-column: span 2 / span 2;
-  }
+.kpi-card-qo {
+  grid-column: span 2 / span 2;
 }
 
 @media (min-width: 1024px) {
-  .kpi-strip {
-    grid-template-columns: 1.35fr 1fr 1fr 1.15fr 1fr;
+  .kpi-grid {
+    grid-template-columns: 1.25fr 1.15fr 1fr 1fr 1fr;
+    gap: 0.75rem;
   }
   .kpi-card-qo {
     grid-column: span 1 / span 1;
@@ -198,52 +270,20 @@ body {
 }
 
 .kpi-card {
-  padding: 0.85rem 0.9rem;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 96px;
-  border-bottom: 1px solid rgba(15, 39, 76, 0.08);
-  transition: filter 0.14s ease, box-shadow 0.14s ease;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(15, 39, 76, 0.12);
+  overflow: hidden;
+  box-shadow: 0 2px 10px -4px rgba(15, 39, 76, 0.1);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
-@media (min-width: 1024px) {
-  .kpi-card {
-    border-bottom: 0;
-    border-right: 1px solid rgba(15, 39, 76, 0.08);
-  }
-  .kpi-card:last-child {
-    border-right: 0;
-  }
-}
-
-.kpi-title {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  line-height: 1.25;
-}
-
-.kpi-value {
-  font-size: 1.75rem;
-  font-weight: 800;
-  line-height: 1.15;
-  margin: 0.22rem 0 0.18rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.kpi-sub {
-  font-size: 0.68rem;
-  font-weight: 600;
-  line-height: 1.25;
-  opacity: 0.92;
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px rgba(15, 39, 76, 0.22);
 }
 
 .kpi-card-qo {
-  background-color: var(--kpi-qo-bg);
+  background: linear-gradient(145deg, #10284c 0%, #193b6b 100%);
   color: var(--kpi-qo-text);
 }
 
@@ -267,8 +307,518 @@ body {
   color: var(--kpi-suplementar-text);
 }
 
+.kpi-btn-inner {
+  width: 100%;
+  height: 100%;
+  padding: 0.85rem 0.9rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  min-height: 106px;
+}
+
+.kpi-btn-inner:focus-visible {
+  outline: 2px solid #0b6fa4;
+  outline-offset: -2px;
+}
+
+.kpi-title {
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  opacity: 0.92;
+}
+
+.kpi-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0.25rem 0 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: 0.86;
+}
+
+.kpi-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: rgba(22, 54, 99, 0.15);
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+
+.kpi-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: #163663;
+  transition: width 0.35s ease;
+}
+
 /* ==========================================================================
-   BOTÕES INTERATIVOS DE NÚMEROS (.metric-trigger)
+   CARDS DE RESUMO POR BATALHÃO (SEMÁFORO + X / Y + VER DETALHES ›)
+   ========================================================================== */
+.bbm-card {
+  background-color: #ffffff;
+  border: 1px solid #d5dde8;
+  border-radius: 0.65rem;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: 0 2px 8px -4px rgba(15, 39, 76, 0.09);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+}
+
+.bbm-card:hover {
+  border-color: #93b4d8;
+  box-shadow: 0 8px 18px -8px rgba(15, 39, 76, 0.16);
+  transform: translateY(-1px);
+}
+
+.bbm-card.is-selected {
+  border-color: var(--navy-mid);
+  box-shadow: 0 0 0 2px rgba(22, 54, 99, 0.18);
+  background-color: #f8fbff;
+}
+
+/* Semáforo discreto */
+.traffic-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.traffic-green {
+  background-color: #16a34a;
+}
+
+.traffic-amber {
+  background-color: #d97706;
+}
+
+.traffic-red {
+  background-color: #dc2626;
+}
+
+.cov-pill-green {
+  background-color: #ecfdf5;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.cov-pill-amber {
+  background-color: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.cov-pill-red {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* Micro-barra de cobertura nas tabelas desktop e cards */
+.coverage-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  min-width: 62px;
+}
+
+.micro-bar-track {
+  width: 58px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+}
+
+.row-total .micro-bar-track {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.micro-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.micro-bar-green {
+  background-color: #16a34a;
+}
+
+.micro-bar-amber {
+  background-color: #d97706;
+}
+
+.micro-bar-red {
+  background-color: #dc2626;
+}
+
+.row-total .micro-bar-fill {
+  background-color: #93c5fd;
+}
+
+/* ==========================================================================
+   SEÇÕES E TABELAS DESKTOP COM STICKY HEADER & STICKY FIRST COLUMN
+   ========================================================================== */
+.panel-card {
+  background-color: #ffffff;
+  border: 1px solid #d5dde8;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  box-shadow: 0 2px 10px -6px rgba(15, 39, 76, 0.1);
+}
+
+.section-band {
+  background-color: var(--navy-mid);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  padding: 0.58rem 0.85rem;
+  line-height: 1.35;
+}
+
+.table-scroll-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 70vh;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+  background-color: #ffffff;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 9999px;
+}
+
+.table-scroll-wrapper::-webkit-scrollbar-track {
+  background-color: #f1f5f9;
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.76rem;
+  line-height: 1.32;
+}
+
+.sheet-table th,
+.sheet-table td {
+  border-right: 1px solid var(--border-grid-soft);
+  border-bottom: 1px solid var(--border-grid-soft);
+  padding: 0.45rem 0.58rem;
+  vertical-align: middle;
+}
+
+.sheet-table th:first-child,
+.sheet-table td:first-child {
+  border-left: 0;
+}
+
+.sheet-table .col-text {
+  text-align: left;
+}
+
+.sheet-table .col-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Sticky header + Sticky first column no desktop */
+.sheet-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+.sheet-table.sticky-first-col th:first-child,
+.sheet-table.sticky-first-col td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  box-shadow: 2px 0 6px -3px rgba(15, 39, 76, 0.14);
+}
+
+.sheet-table.sticky-first-col thead th:first-child {
+  z-index: 6;
+}
+
+/* Segundo nível de cabeçalho no QO Oficial */
+.table-qo thead tr.header-top th {
+  top: 0;
+  z-index: 5;
+}
+
+.table-qo thead tr.sub-header th {
+  top: 29px;
+  z-index: 4;
+}
+
+.table-qo.sticky-first-col thead tr.header-top th:first-child {
+  z-index: 7;
+}
+
+/* Tabela 1: Quadro de Militares Cedidos */
+.table-cedidos {
+  min-width: 960px;
+}
+
+.table-cedidos thead th {
+  background-color: var(--cedidos-header-bg);
+  color: var(--navy-deep);
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.72rem;
+  border-color: #bfcde0;
+}
+
+.table-cedidos tbody tr td {
+  background-color: #ffffff;
+}
+
+.table-cedidos tbody tr:nth-child(even):not(.row-cedidos-total) td {
+  background-color: #f9fbfd;
+}
+
+.table-cedidos tbody tr:hover:not(.row-cedidos-total) td {
+  background-color: #f1f5f9;
+}
+
+.table-cedidos tbody tr.row-unit-active:not(.row-cedidos-total) td {
+  background-color: #eff6ff;
+}
+
+.table-cedidos tbody td.cell-cedidos-highlight {
+  background-color: var(--cedidos-highlight) !important;
+  color: #4f3400;
+  font-weight: 700;
+}
+
+.table-cedidos tr.row-cedidos-total td {
+  background-color: var(--cedidos-highlight) !important;
+  color: #3f2a00;
+  font-weight: 800;
+  border-top: 2px solid #d4b04c;
+  border-bottom: 2px solid #d4b04c;
+}
+
+/* Tabela 2: Comparativo Detalhado por Fração */
+.table-comparativo {
+  min-width: 1140px;
+}
+
+.table-comparativo thead th {
+  background-color: var(--navy-header);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.72rem;
+  border-color: #2b4f82;
+}
+
+.table-comparativo thead th.col-text {
+  text-align: left;
+}
+
+.table-comparativo tbody tr.row-item td {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+.table-comparativo tbody tr.row-item:nth-child(even) td {
+  background-color: var(--row-alt-bg);
+}
+
+.table-comparativo tbody tr.row-item:hover td {
+  background-color: #eff6ff;
+}
+
+.table-comparativo tbody tr.row-subtotal td,
+.table-qo tbody tr.row-subtotal td {
+  background-color: var(--subtotal-bg) !important;
+  color: var(--navy-deep);
+  font-weight: 800;
+  border-top: 1px solid #b8cbe3;
+  border-bottom: 1px solid #b8cbe3;
+}
+
+.table-comparativo tbody tr.row-total td,
+.table-qo tbody tr.row-total td,
+.table-compact tbody tr.row-total td {
+  background-color: var(--navy-mid) !important;
+  color: #ffffff;
+  font-weight: 800;
+  border-color: #284b7d;
+}
+
+/* Tabela QO Oficial */
+.table-qo {
+  min-width: 1320px;
+}
+
+.table-qo thead th {
+  background-color: var(--navy-header);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.7rem;
+  border-color: #2b4f82;
+  padding: 0.36rem 0.42rem;
+}
+
+.table-qo thead tr.sub-header th {
+  background-color: #23497d;
+  font-size: 0.67rem;
+}
+
+.table-qo tbody tr.row-item td {
+  background-color: #ffffff;
+}
+
+.table-qo tbody tr.row-item:nth-child(even) td {
+  background-color: var(--row-alt-bg);
+}
+
+.table-qo tbody tr.row-item:hover td {
+  background-color: #eff6ff;
+}
+
+.table-qo tbody tr.row-section td {
+  background-color: #163663 !important;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.74rem;
+}
+
+.table-qo tbody tr.row-subgrupo td {
+  background-color: var(--section-group-bg) !important;
+  color: var(--navy-deep);
+  font-weight: 700;
+}
+
+/* Tabela Base Nominal */
+.table-base {
+  min-width: 980px;
+}
+
+.table-base thead th {
+  background-color: var(--navy-header);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-align: left;
+  border-color: #2b4f82;
+}
+
+.table-base tbody tr td {
+  background-color: #ffffff;
+}
+
+.table-base tbody tr:nth-child(even) td {
+  background-color: var(--row-alt-bg);
+}
+
+.table-base tbody tr:hover td {
+  background-color: #eff6ff;
+}
+
+/* Tabela Compacta Inferior */
+.table-compact {
+  min-width: 440px;
+}
+
+.table-compact thead th {
+  background-color: var(--navy-header);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.72rem;
+  border-color: #2b4f82;
+}
+
+.table-compact thead th.col-text {
+  text-align: left;
+}
+
+.table-compact tbody tr td {
+  background-color: #ffffff;
+}
+
+.table-compact tbody tr:nth-child(even):not(.row-total) td {
+  background-color: var(--row-alt-bg);
+}
+
+/* ==========================================================================
+   CARTÕES MOBILE COMPACTOS (< 768px)
+   ========================================================================== */
+.mobile-frac-card {
+  background-color: #ffffff;
+  border: 1px solid #d5dde8;
+  border-radius: 0.65rem;
+  padding: 0.85rem;
+  box-shadow: 0 1px 4px rgba(15, 39, 76, 0.06);
+}
+
+.mobile-frac-card.card-subtotal {
+  background-color: #edf4fc;
+  border-color: #adc5e2;
+}
+
+.mobile-frac-card.card-total {
+  background-color: #163663;
+  border-color: #0c2142;
+  color: #ffffff;
+}
+
+.mobile-metric-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.55rem;
+}
+
+.card-subtotal .mobile-metric-box {
+  background-color: rgba(255, 255, 255, 0.82);
+  border-color: #c8d9ee;
+}
+
+.card-total .mobile-metric-box {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   BOTÕES INTERATIVOS (.metric-trigger)
    ========================================================================== */
 .metric-trigger {
   appearance: none;
@@ -278,8 +828,8 @@ body {
   font: inherit;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  padding: 0.12rem 0.38rem;
-  margin: -0.12rem -0.38rem;
+  padding: 0.12rem 0.36rem;
+  margin: -0.12rem -0.36rem;
   border-radius: 0.3rem;
   display: inline-flex;
   align-items: center;
@@ -288,7 +838,7 @@ body {
   text-decoration-style: dotted;
   text-underline-offset: 3px;
   text-decoration-color: currentColor;
-  transition: background-color 0.12s ease, transform 0.1s ease, box-shadow 0.12s ease;
+  transition: background-color 0.12s ease, transform 0.1s ease;
 }
 
 .metric-trigger:hover {
@@ -302,61 +852,46 @@ body {
   background-color: rgba(11, 111, 164, 0.12);
 }
 
-.metric-trigger:active {
-  transform: scale(0.97);
-}
-
-/* Ajuste em linhas escuras (TOTAL GERAL) */
 .row-total .metric-trigger:hover,
-.row-total .metric-trigger:focus-visible {
-  background-color: rgba(255, 255, 255, 0.18);
-  outline-color: #fde68a;
+.card-total .metric-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Botão interativo nos Cards KPI */
-.metric-trigger-kpi {
-  width: 100%;
-  height: 100%;
+.metric-trigger-block {
   margin: 0;
-  padding: 0.85rem 0.9rem;
-  border-radius: 0;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  padding: 0;
   text-decoration: none;
 }
 
-.metric-trigger-kpi:hover {
-  filter: brightness(0.96);
+.metric-trigger-block:hover {
   background-color: transparent;
 }
 
-.metric-trigger-kpi .kpi-value {
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
+.kpi-btn-inner.metric-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  padding: 0.85rem 0.9rem;
+  margin: 0;
+  border-radius: 0;
+  text-decoration: none;
 }
 
-.metric-trigger-kpi:hover .kpi-value {
-  text-decoration-style: solid;
-}
-
-.metric-trigger-kpi:focus-visible {
-  outline: 2px solid var(--navy-deep);
-  outline-offset: -2px;
+.kpi-btn-inner.metric-trigger:hover {
   background-color: transparent;
 }
 
 /* ==========================================================================
-   TOOLTIP FLUTUANTE GLOBAL (EM BODY - NUNCA CORTADO POR OVERFLOW DAS TABELAS)
+   TOOLTIP FLUTUANTE GLOBAL (NO BODY - SEM CORTE POR OVERFLOW)
    ========================================================================== */
 .metric-tooltip {
   position: fixed;
   z-index: 9999;
   pointer-events: none;
-  max-width: 300px;
-  min-width: 195px;
+  max-width: 295px;
+  min-width: 190px;
   background-color: #0f172a;
   color: #f8fafc;
   border: 1px solid #334155;
@@ -378,20 +913,19 @@ body {
 .metric-tooltip-header {
   font-weight: 700;
   color: #93c5fd;
-  margin-bottom: 0.25rem;
-  font-size: 0.71rem;
+  margin-bottom: 0.2rem;
+  font-size: 0.72rem;
 }
 
 .metric-tooltip-list {
-  margin: 0.25rem 0 0;
+  margin: 0.22rem 0 0;
   padding: 0;
   list-style: none;
-  space-y: 0.15rem;
 }
 
 .metric-tooltip-list li {
   color: #e2e8f0;
-  padding: 0.1rem 0;
+  padding: 0.09rem 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -400,16 +934,17 @@ body {
 .metric-tooltip-more {
   color: #94a3b8;
   font-style: italic;
-  margin-top: 0.2rem;
+  margin-top: 0.18rem;
   font-size: 0.68rem;
 }
 
 .metric-tooltip-warn {
-  margin-top: 0.3rem;
-  padding-top: 0.25rem;
+  margin-top: 0.28rem;
+  padding-top: 0.24rem;
   border-top: 1px solid #334155;
   color: #fcd34d;
   font-size: 0.68rem;
+  font-weight: 600;
 }
 
 /* ==========================================================================
@@ -419,7 +954,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 8000;
-  background-color: rgba(15, 23, 42, 0.52);
+  background-color: rgba(15, 23, 42, 0.54);
   backdrop-filter: blur(2px);
   display: flex;
   justify-content: flex-end;
@@ -443,272 +978,12 @@ body {
 @keyframes slideInRight {
   from {
     transform: translateX(28px);
-    opacity: 0.7;
+    opacity: 0.75;
   }
   to {
     transform: translateX(0);
     opacity: 1;
   }
-}
-
-/* Faixas de título das seções */
-.section-band {
-  background-color: var(--navy-mid);
-  color: #ffffff;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
-  padding: 0.5rem 0.75rem;
-  line-height: 1.35;
-}
-
-@media (min-width: 768px) {
-  .section-band {
-    font-size: 0.78rem;
-  }
-}
-
-/* Contêiner com rolagem horizontal limpa para tabelas no celular */
-.table-scroll-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #94a3b8 #f1f5f9;
-  border: 1px solid var(--border-grid);
-  border-top: 0;
-  background-color: #ffffff;
-}
-
-.table-scroll-wrapper::-webkit-scrollbar {
-  height: 8px;
-}
-
-.table-scroll-wrapper::-webkit-scrollbar-thumb {
-  background-color: #94a3b8;
-  border-radius: 9999px;
-}
-
-.table-scroll-wrapper::-webkit-scrollbar-track {
-  background-color: #f1f5f9;
-}
-
-/* Tabelas estilo planilha institucional */
-.sheet-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.76rem;
-  line-height: 1.32;
-}
-
-.sheet-table th,
-.sheet-table td {
-  border: 1px solid var(--border-grid-soft);
-  padding: 0.42rem 0.55rem;
-  vertical-align: middle;
-}
-
-.sheet-table .col-text {
-  text-align: left;
-}
-
-.sheet-table .col-num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* Tabela 1: Quadro de Militares Cedidos */
-.table-cedidos {
-  min-width: 960px;
-}
-
-.table-cedidos thead th {
-  background-color: var(--cedidos-header-bg);
-  color: var(--navy-deep);
-  font-weight: 700;
-  text-align: center;
-  font-size: 0.72rem;
-  border-color: #bfcde0;
-}
-
-.table-cedidos tbody tr {
-  background-color: #ffffff;
-}
-
-.table-cedidos tbody tr:nth-child(even):not(.row-cedidos-total) {
-  background-color: #fbfcfe;
-}
-
-.table-cedidos tbody tr:hover:not(.row-cedidos-total) {
-  background-color: #f1f5f9;
-}
-
-.table-cedidos tbody tr.row-unit-active:not(.row-cedidos-total) {
-  background-color: #eff6ff;
-}
-
-.table-cedidos td.cell-cedidos-highlight {
-  background-color: var(--cedidos-highlight);
-  color: #4f3400;
-  font-weight: 700;
-}
-
-.table-cedidos tr.row-cedidos-total td {
-  background-color: var(--cedidos-highlight);
-  color: #3f2a00;
-  font-weight: 800;
-  border-top: 2px solid #d4b04c;
-  border-bottom: 2px solid #d4b04c;
-}
-
-/* Tabela 2: Comparativo Detalhado por Fração */
-.table-comparativo {
-  min-width: 1120px;
-}
-
-.table-comparativo thead th {
-  background-color: var(--navy-header);
-  color: #ffffff;
-  font-weight: 700;
-  text-align: center;
-  font-size: 0.72rem;
-  border-color: #2b4f82;
-}
-
-.table-comparativo thead th.col-text {
-  text-align: left;
-}
-
-.table-comparativo tbody tr.row-item {
-  background-color: #ffffff;
-  color: #1e293b;
-}
-
-.table-comparativo tbody tr.row-item:nth-child(even) {
-  background-color: var(--row-alt-bg);
-}
-
-.table-comparativo tbody tr.row-item:hover {
-  background-color: #eff6ff;
-}
-
-.table-comparativo tbody tr.row-subtotal td,
-.table-qo tbody tr.row-subtotal td {
-  background-color: var(--subtotal-bg);
-  color: var(--navy-deep);
-  font-weight: 800;
-  border-top: 1px solid #b8cbe3;
-  border-bottom: 1px solid #b8cbe3;
-}
-
-.table-comparativo tbody tr.row-total td,
-.table-qo tbody tr.row-total td,
-.table-compact tbody tr.row-total td {
-  background-color: var(--navy-mid);
-  color: #ffffff;
-  font-weight: 800;
-  border-color: #284b7d;
-}
-
-/* Tabela QO Oficial */
-.table-qo {
-  min-width: 1320px;
-}
-
-.table-qo thead th {
-  background-color: var(--navy-header);
-  color: #ffffff;
-  font-weight: 700;
-  text-align: center;
-  font-size: 0.7rem;
-  border-color: #2b4f82;
-  padding: 0.35rem 0.42rem;
-}
-
-.table-qo thead tr.sub-header th {
-  background-color: #23497d;
-  font-size: 0.67rem;
-}
-
-.table-qo tbody tr.row-section td {
-  background-color: #163663;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.74rem;
-  letter-spacing: 0.02em;
-}
-
-.table-qo tbody tr.row-subgrupo td {
-  background-color: var(--section-group-bg);
-  color: var(--navy-deep);
-  font-weight: 700;
-}
-
-/* Tabela Base Nominal */
-.table-base {
-  min-width: 1020px;
-}
-
-.table-base thead th {
-  background-color: var(--navy-header);
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.72rem;
-  text-align: left;
-  border-color: #2b4f82;
-}
-
-.table-base tbody tr:nth-child(even) {
-  background-color: var(--row-alt-bg);
-}
-
-.table-base tbody tr:hover {
-  background-color: #eff6ff;
-}
-
-/* Tabelas inferiores (Resumo Consolidado + Detalhamento Suplementar) */
-.table-compact {
-  min-width: 440px;
-}
-
-.table-compact thead th {
-  background-color: var(--navy-header);
-  color: #ffffff;
-  font-weight: 700;
-  text-align: center;
-  font-size: 0.72rem;
-  border-color: #2b4f82;
-}
-
-.table-compact thead th.col-text {
-  text-align: left;
-}
-
-.table-compact tbody tr:nth-child(even):not(.row-total) {
-  background-color: var(--row-alt-bg);
-}
-
-/* Pílulas de filtro */
-.filter-pill {
-  background-color: #ffffff;
-  color: #334155;
-  border: 1px solid #cbd5e1;
-  transition: all 0.14s ease;
-  cursor: pointer;
-}
-
-.filter-pill:hover {
-  background-color: #f1f5f9;
-  color: var(--navy-deep);
-}
-
-.filter-pill[aria-pressed="true"],
-.filter-pill[aria-pressed="true"]:hover {
-  background-color: var(--navy-mid) !important;
-  color: #ffffff !important;
-  border-color: var(--navy-deep) !important;
 }
 
 /* Badges de situação do militar */
@@ -747,7 +1022,6 @@ body {
   border: 1px solid #cbd5e1;
 }
 
-/* Animação do ícone de sincronização */
 @keyframes spinSlow {
   from {
     transform: rotate(0deg);
@@ -761,27 +1035,6 @@ body {
   animation: spinSlow 0.85s linear infinite;
 }
 
-/* Dica de rolagem horizontal apenas quando tabela excede viewport */
-.mobile-scroll-hint {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.35rem;
-  font-size: 0.68rem;
-  color: #64748b;
-  padding: 0.3rem 0.5rem;
-  background-color: #f8fafc;
-  border-left: 1px solid var(--border-grid);
-  border-right: 1px solid var(--border-grid);
-}
-
-@media (min-width: 1180px) {
-  .mobile-scroll-hint {
-    display: none;
-  }
-}
-
-/* Impressão fiel */
 @media print {
   .no-print {
     display: none !important;
@@ -789,11 +1042,17 @@ body {
   body {
     background: #ffffff;
   }
-  .dashboard-sheet {
-    border: 0;
-    box-shadow: none;
+  .desktop-only-table {
+    display: block !important;
   }
-  .institutional-banner,
+  .mobile-only-cards {
+    display: none !important;
+  }
+  .table-scroll-wrapper {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .institutional-header,
   .kpi-card,
   .section-band,
   .sheet-table th,
